@@ -1,0 +1,48 @@
+{%- comment -%}
+  Brand Manifesto — "El Principio del Monolito" standalone section
+  Can be added to any page via the theme editor
+{%- endcomment -%}
+{%- if section.settings.show_section -%}
+<section class="ec-manifesto">
+  <div class="ec-manifesto__inner page-width">
+    <div class="ec-manifesto__text">
+      <span class="ec-manifesto__eyebrow text-label-md">{{ section.settings.eyebrow | default: 'La Fundación' }}</span>
+      <h2 class="ec-manifesto__heading">{{ section.settings.heading | default: 'EL PRINCIPIO DEL MONOLITO' }}</h2>
+      <div class="ec-manifesto__body">
+        {%- if section.settings.text != blank -%}
+          {{ section.settings.text }}
+        {%- else -%}
+          <p>Creemos que el rendimiento es una necesidad estructural. Cada prenda producida por EL CONTAINER sigue la ley del monolito: enfoque de estado único, durabilidad inquebrantable y pureza arquitectónica.</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_url | default: '#' }}" class="btn-link">{{ section.settings.cta_label }}</a>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.image != blank -%}
+      <div class="ec-manifesto__image-wrap">
+        <img src="{{ section.settings.image | image_url: width: 900 }}" alt="{{ section.settings.image.alt | escape }}" class="ec-manifesto__image" loading="lazy">
+      </div>
+    {%- else -%}
+      <div class="ec-manifesto__image-wrap">{{ 'image' | placeholder_svg_tag: 'ec-manifesto__placeholder' }}</div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.brand_manifesto.name",
+  "tag": "div",
+  "settings": [
+    { "type": "checkbox", "id": "show_section", "default": true, "label": "Mostrar sección" },
+    { "type": "text", "id": "eyebrow", "label": "Etiqueta superior", "default": "La Fundación" },
+    { "type": "textarea", "id": "heading", "label": "Titular", "default": "EL PRINCIPIO DEL MONOLITO" },
+    { "type": "richtext", "id": "text", "label": "Texto" },
+    { "type": "text", "id": "cta_label", "label": "Texto enlace", "default": "Leer el Manifiesto" },
+    { "type": "url", "id": "cta_url", "label": "URL del enlace" },
+    { "type": "image_picker", "id": "image", "label": "Imagen" }
+  ],
+  "presets": [{ "name": "t:sections.brand_manifesto.name" }]
+}
+{% endschema %}

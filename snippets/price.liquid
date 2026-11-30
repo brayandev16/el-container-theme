@@ -1,0 +1,95 @@
+{%- doc -%}
+  Renders the price for a product or variant.
+
+  @param {object} product - The product object
+  @param {object} [variant] - Specific variant to display price for
+  @param {boolean} [show_range] - Show price range for products with multiple variants. Default: true
+{%- enddoc -%}
+
+{%- liquid
+  assign target      = variant | default: product.selected_or_first_available_variant
+  assign compare     = target.compare_at_price
+  assign price       = target.price
+  assign on_sale     = false
+  if compare > price
+    assign on_sale = true
+  endif
+  assign price_varies = false
+  if product.price_min != product.price_max
+    assign price_varies = true
+  endif
+-%}
+
+<div class="price{% if on_sale %} price--on-sale{% endif %}">
+  {%- if price_varies and show_range != false -%}
+    <span class="price__range">
+      {%- assign min_price = product.price_min | money -%}
+      {%- assign max_price = product.price_max | money -%}
+      {{ 'products.price_range' | t: min: min_price, max: max_price }}
+    </span>
+  {%- else -%}
+    <span class="price__current" aria-label="{{ 'products.price' | t }}: {{ price | money }}">
+      {{ price | money }}
+    </span>
+    {%- if on_sale -%}
+      <s class="price__compare" aria-label="{{ 'products.compare_at_price' | t }}: {{ compare | money }}">
+        {{ compare | money }}
+      </s>
+      <span class="price__save">
+        {%- assign saved_amount = compare | minus: price | money -%}
+        {{ 'products.save' | t: amount: saved_amount }}
+      </span>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- unless target.available -%}
+    <span class="price__sold-out">{{ 'products.sold_out' | t }}</span>
+  {%- endunless -%}
+</div>
+
+{% stylesheet %}
+/* ============================================
+   PRICE SNIPPET
+   ============================================ */
+.price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  line-height: 1.3;
+}
+.price__current {
+  font-family: var(--font-body);
+  font-size: var(--text-title-lg);
+  font-weight: 700;
+  color: var(--color-on-surface);
+}
+.price--on-sale .price__current {
+  color: var(--color-primary);
+}
+.price__compare {
+  font-size: var(--text-body-md);
+  color: var(--color-outline);
+  text-decoration: line-through;
+}
+.price__save {
+  font-size: var(--text-label-sm);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: rgba(233, 195, 73, 0.1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-xs);
+}
+.price__range {
+  font-size: var(--text-title-sm);
+  color: var(--color-on-surface-variant);
+}
+.price__sold-out {
+  font-size: var(--text-label-sm);
+  color: var(--color-outline);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+{% endstylesheet %}

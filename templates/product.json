@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": {
+        "show_dynamic_checkout": true,
+        "show_description": true,
+        "show_shipping_info": true,
+        "shipping_text": "Envío gratuito en pedidos mayores a $1,500 MXN. Entrega estimada de 3-5 días hábiles.",
+        "show_trust_badges": true
+      }
+    }
+  },
+  "order": ["main"]
+}

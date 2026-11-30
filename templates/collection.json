@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "products_per_page": 12,
+        "image_ratio": "portrait",
+        "show_filters": true
+      }
+    }
+  },
+  "order": ["main"]
+}

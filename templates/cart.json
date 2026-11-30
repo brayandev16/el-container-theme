@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "show_discount_code": false,
+        "show_payment_icons": true
+      }
+    }
+  },
+  "order": ["main"]
+}

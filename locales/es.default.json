@@ -1,0 +1,88 @@
+{
+  "general": {
+    "meta": {
+      "tags": "Etiquetas: {{ tags }}",
+      "page": "Página {{ page }}"
+    },
+    "pagination": {
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "pagination": "Paginación"
+    },
+    "social": {
+      "follow_on": "Síguenos"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Saltar al contenido",
+    "nav_primary": "Navegación principal"
+  },
+  "products": {
+    "add_to_cart": "Añadir al carrito",
+    "sold_out": "Agotado",
+    "price": "Precio",
+    "regular_price": "Precio regular",
+    "sale_price": "Precio de oferta",
+    "vendor": "Marca",
+    "sku": "SKU",
+    "quantity": "Cantidad",
+    "quantity_minimum_message": "Lo sentimos, el mínimo es {{ minimum }}",
+    "price_range": "De {{ min }} a {{ max }}",
+    "compare_at_price": "Precio anterior",
+    "save": "Ahorras",
+    "badge": {
+      "sale": "Oferta",
+      "sold_out": "Agotado"
+    },
+    "quick_add": "Añadir a compra",
+    "select_option": "Elige tu opción"
+  },
+  "collections": {
+    "general": {
+      "no_matches": "Lo sentimos, no hay productos en esta colección.",
+      "items_with_count": {
+        "one": "{{ count }} artículo",
+        "other": "{{ count }} artículos"
+      }
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Mi cuenta"
+    }
+  },
+  "sections": {
+    "cart": {
+      "title": "Tu carrito",
+      "view_cart": "Ver carrito",
+      "empty": "El carrito está vacío.",
+      "subtotal": "Subtotal",
+      "checkout": "Finalizar compra",
+      "remove": "Eliminar"
+    },
+    "header": {
+      "name": "Encabezado"
+    },
+    "footer": {
+      "name": "Pie de página"
+    },
+    "hero": {
+      "name": "Hero — Página de inicio"
+    },
+    "main_collection": {
+      "name": "Catálogo principal"
+    },
+    "main_product": {
+      "name": "Detalle de producto"
+    },
+    "product_landing": {
+      "name": "Landing de producto"
+    },
+    "main_page": {
+      "name": "Página de contacto"
+    },
+    "main_cart": {
+      "name": "Carrito"
+    }
+  }
+}

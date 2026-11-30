@@ -1,0 +1,12 @@
+{
+  "current": {
+    "color_primary": "#e9c349",
+    "color_background": "#10141a",
+    "color_surface": "#1c2026",
+    "color_text": "#dfe2eb",
+    "color_text_secondary": "#c4c7c7",
+    "font_headline": "noto_serif_n4",
+    "font_body": "manrope_n4",
+    "cart_type": "page"
+  }
+}

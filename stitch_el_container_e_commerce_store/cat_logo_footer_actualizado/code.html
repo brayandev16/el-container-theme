@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;700;800;900&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface": "#f9f9f9",
+                    "on-tertiary-container": "#ffffff",
+                    "primary-fixed-dim": "#474747",
+                    "on-secondary-fixed-variant": "#3c3b3b",
+                    "primary-fixed": "#5e5e5e",
+                    "tertiary-fixed-dim": "#474747",
+                    "on-tertiary-fixed": "#ffffff",
+                    "outline": "#777777",
+                    "on-tertiary": "#e4e2e1",
+                    "background": "#f9f9f9",
+                    "surface-container-low": "#f3f3f3",
+                    "on-surface-variant": "#474747",
+                    "secondary": "#5f5e5e",
+                    "surface-container": "#eeeeee",
+                    "secondary-container": "#d6d4d3",
+                    "on-background": "#1b1b1b",
+                    "on-primary-fixed": "#ffffff",
+                    "on-primary-fixed-variant": "#e2e2e2",
+                    "surface-container-high": "#e8e8e8",
+                    "inverse-surface": "#303030",
+                    "error": "#ba1a1a",
+                    "tertiary": "#3b3b3b",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#f9f9f9",
+                    "inverse-primary": "#c6c6c6",
+                    "on-error-container": "#410002",
+                    "on-tertiary-fixed-variant": "#e4e2e1",
+                    "primary-container": "#3b3b3b",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#dadada",
+                    "surface-container-highest": "#e2e2e2",
+                    "tertiary-fixed": "#5f5e5e",
+                    "on-secondary": "#ffffff",
+                    "on-surface": "#1b1b1b",
+                    "tertiary-container": "#757474",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#1c1b1b",
+                    "outline-variant": "#c6c6c6",
+                    "primary": "#000000",
+                    "inverse-on-surface": "#f1f1f1",
+                    "secondary-fixed": "#c8c6c5",
+                    "surface-tint": "#5e5e5e",
+                    "secondary-fixed-dim": "#adabaa",
+                    "on-primary": "#e2e2e2",
+                    "on-primary-container": "#ffffff",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "surface-variant": "#e2e2e2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0px",
+                    "lg": "0px",
+                    "xl": "0px",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: #f9f9f9; }
+        ::-webkit-scrollbar-thumb { background: #000000; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- Top Navigation Bar -->
+<nav class="bg-[#f9f9f9] dark:bg-[#000000] text-[#000000] dark:text-[#f9f9f9] docked full-width top-0 z-50 flex justify-between items-center w-full px-8 py-6 max-w-[1920px] mx-auto sticky">
+<div class="text-3xl font-black tracking-tighter text-[#000000] dark:text-[#f9f9f9] font-['Manrope'] uppercase">
+        EL CONTAINER
+    </div>
+<div class="hidden md:flex gap-12 items-center">
+<a class="font-['Manrope'] font-black tracking-tighter uppercase text-[#777777] dark:text-[#c6c6c6] hover:text-black dark:hover:text-white transition-colors duration-100" href="#">Inicio</a>
+<a class="font-['Manrope'] font-black tracking-tighter uppercase text-black dark:text-white border-b-2 border-black dark:border-white pb-1 transition-colors duration-100" href="#">Catálogo</a>
+<a class="font-['Manrope'] font-black tracking-tighter uppercase text-[#777777] dark:text-[#c6c6c6] hover:text-black dark:hover:text-white transition-colors duration-100" href="#">Contacto</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="material-symbols-outlined text-2xl hover:opacity-70">shopping_bag</button>
+<button class="material-symbols-outlined text-2xl hover:opacity-70">person</button>
+</div>
+</nav>
+<main class="max-w-[1920px] mx-auto px-8 py-12 md:py-20 flex flex-col md:flex-row gap-16">
+<!-- Sidebar Filters -->
+<aside class="w-full md:w-64 shrink-0 flex flex-col gap-12">
+<section>
+<h3 class="font-headline font-black text-xs tracking-widest uppercase mb-6 text-outline">FILTRO / ESENCIALES</h3>
+<ul class="flex flex-col gap-4">
+<li><a class="font-headline font-extrabold text-xl tracking-tighter uppercase border-b-2 border-primary pb-1" href="#">TODOS LOS PRODUCTOS</a></li>
+<li><a class="font-headline font-bold text-xl tracking-tighter uppercase text-outline-variant hover:text-primary transition-colors" href="#">ROPA DE EXTERIOR</a></li>
+<li><a class="font-headline font-bold text-xl tracking-tighter uppercase text-outline-variant hover:text-primary transition-colors" href="#">CAPAS TÉCNICAS</a></li>
+<li><a class="font-headline font-bold text-xl tracking-tighter uppercase text-outline-variant hover:text-primary transition-colors" href="#">ACCESORIOS</a></li>
+<li><a class="font-headline font-bold text-xl tracking-tighter uppercase text-outline-variant hover:text-primary transition-colors" href="#">CALZADO</a></li>
+</ul>
+</section>
+<section>
+<h3 class="font-headline font-black text-xs tracking-widest uppercase mb-6 text-outline">ESPECIFICACIONES / TONALIDAD</h3>
+<div class="flex flex-wrap gap-2">
+<button class="w-8 h-8 bg-[#0a0f1d] border border-outline-variant" title="Deep Navy"></button>
+<button class="w-8 h-8 bg-[#0d1a15] border border-outline-variant" title="Emerald Night"></button>
+<button class="w-8 h-8 bg-[#2c2c2c] border border-outline-variant" title="Charcoal"></button>
+<button class="w-8 h-8 bg-black border border-outline-variant" title="Obsidian"></button>
+</div>
+</section>
+</aside>
+<!-- Product Grid -->
+<div class="flex-1">
+<div class="mb-12 flex justify-between items-baseline border-b border-surface-container pb-4">
+<h1 class="font-headline font-black text-6xl tracking-tighter uppercase">COLECCIONES</h1>
+<span class="font-label text-xs uppercase tracking-widest text-outline">24 ARTÍCULOS MOSTRADOS</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16">
+<!-- Product Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container-highest relative mb-6 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-end studio shot of a deep navy technical parka with structural seam details on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgWiq48rk7l9RAThabswvW4hXCrqI4AjQ-ye776bXOkSeOSyrRegKSX1H0qXheIzzB8HRTUqsX2WXiI8Wnsj1tH6FHEVJ3zItG2659bhBs5FvfZxKCmZdBg8kaLJSV07MRKMOCxnDjk7U8tTlLxHrqEvWU_14bhS2tOwc9l_ya25iP18Z7tV7DGbhJvXKWNcoowz5pm91q7sqfJtGIST8k2QwdiSmknQ5G44dmRY3r7bcUMaphrtq-c-g5Gc5zJjBTsgsDHQR3ikw-"/>
+<div class="absolute top-4 left-4 bg-primary text-on-primary px-3 py-1 font-label text-[10px] tracking-widest uppercase">NUEVO LANZAMIENTO</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline font-bold text-lg uppercase tracking-tight">MONOLITH SHELL 01</h2>
+<p class="font-label text-xs text-outline uppercase tracking-wider">3-LAYER GORE-TEX / DEEP NAVY</p>
+</div>
+<p class="font-headline font-bold text-lg">$850</p>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container-highest relative mb-6 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Detailed macro shot of an emerald green technical mid-layer with premium geometric quilting and matte finish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAimqsO2qBAz5Jk0tDctSXxVuAS6ZpkKuSxvCgcUhUk0CFXIjwcTuwOdKuGEb4o-I0rDg2frLfTHuQkYjrZeNvZ9t4XJ5_iyrYyPeYxWHPhIvx91x0ulDapBGGxutk6wpUY-AuNss2rio0AeDOJcfNTRJeT6c95861FFIuLZs7sA-_CvHqevm_dh6RmgLbsU9e_I2Wxmx4gn9CF7nV6TlozIeFafuA72Fgj28Mff6gWcAEoGvKCXDBtqklhxMqvaPo7m-CWZgpw5gBT"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline font-bold text-lg uppercase tracking-tight">THERMAL ISO-LAMINATE</h2>
+<p class="font-label text-xs text-outline uppercase tracking-wider">MODULAR SYSTEM / EMERALD NIGHT</p>
+</div>
+<p class="font-headline font-bold text-lg">$420</p>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container-highest relative mb-6 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Architectural charcoal technical backpack with ballistic nylon texture in dramatic museum lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNqdP7ntI1JsqT0VcDrL92z5n4zL-rAVvFCgvzUQC2qgeAEITLW0GElMFmeVf5tkY_MzfPJssTqOXnZ2hs6hg4NBsAbi5iNRDXFyUfJCclu9GwPcqPQumq_e2rSn-7U7ojeYJmFr7y142Y6JTDD-kMZ0qJaB_drYRkSix694rngMtwHQQOirkxH1ejONbF70V44bsbgNY54gYzNE0dz3YWyYq2S17yyWrPMYK2v7LEPWp3GWF1xANRSJ6wCYY-1DF44BfzlfDwk5bO"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline font-bold text-lg uppercase tracking-tight">CONTAINER UNIT 20L</h2>
+<p class="font-label text-xs text-outline uppercase tracking-wider">BALLISTIC NYLON / CHARCOAL</p>
+</div>
+<p class="font-headline font-bold text-lg">$310</p>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container-highest relative mb-6 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="High-performance athletic leggings in a rich charcoal finish with subtle structural overlays" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBno6az6xOpuXaNALoXsKhVSaFLuF_uPxpBHsjgWw39GNyTSckqXUPvlpikfoEYzXU-62MwZDsEkcjNb-1jpng-CxZRFixTv_OkxzvZuIxSFaIAP46v7udLq91iogMTSYn364K1NUwrqeyKoXZBZd91UnqkEXTkutvyrfsQZR99DukNTkU_vyODhYP8CnLqvQJZyfEXRjnPablBf0UrAScd-ZYMKyLM3z1tr4b98fBQagH02vVtJjtkMeowkcXrcNda86yE8sM1PAmh"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline font-bold text-lg uppercase tracking-tight">KINETIC TIGHT 04</h2>
+<p class="font-label text-xs text-outline uppercase tracking-wider">COMPRESSION FABRIC / CHARCOAL</p>
+</div>
+<p class="font-headline font-bold text-lg">$180</p>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container-highest relative mb-6 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Technical terrain boot in a dark obsidian finish with vibrant emerald accents on the structural overlays" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQlrxJHRoPrqqIoW6ohv3FVxgmdD-DaF_XtxQEq0qlg2XAR4tX1lFSABsvUZlEoro5x3ppgzTlB8y3BASHhZthuijgMTENWPG0oYNlc-bhwO5BA4k3pnsHyyUkfqeEfXdOK773iZggkwfgHHQvDlOKjdHC5ENfX-wpsebbz2m--uaPzMitJHAqvu5Blcq9VnAaT1eXWL4ztylb4Rtl58wPQYVcYuy6Z5MGVYy0HPZsvB5vLSIEcAIYgXfaILiNogyplJYvwmADb1NA"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline font-bold text-lg uppercase tracking-tight">TERRAIN BOOT 01</h2>
+<p class="font-label text-xs text-outline uppercase tracking-wider">VIBRAM SOLE / OBSIDIAN EMERALD</p>
+</div>
+<p class="font-headline font-bold text-lg">$540</p>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="group cursor-pointer">
+<div class="aspect-[3/4] bg-surface-container-highest relative mb-6 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Matte deep navy windbreaker with high-contrast architectural lighting and concealed technical zippers" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGHKnrH6SeVptYNWtJZ3GCMHS1jLSJNqSv9oQy5h_2gpoNKZEyRZNuOuyVv0kPBXy11-G_s2-wC90bK2sEzz7YsNWHo3nAOWq6l933kufHUiJJjMChqrUMZx-JPTvQ1ROo_0HU_0P_JvP73Kh_W_nH_5Rt6-eeAquEdlcgHbUUl5jxu8p44wPMmz8EE_7oWtCaYddHHwJrAj6roLnlnLoY5cBFKFBM5aB0JawIL0BULH_4CZRF85dAZBav11Y93BFqeHTKx0r_ZTRq"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline font-bold text-lg uppercase tracking-tight">ARCHIVE WIND-GUARD</h2>
+<p class="font-label text-xs text-outline uppercase tracking-wider">RIPSTOP TECH / DEEP NAVY</p>
+</div>
+<p class="font-headline font-bold text-lg">$295</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Archive Access Section -->
+<section class="w-full bg-inverse-surface py-24 px-8 mt-20">
+<div class="max-w-[1920px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="font-headline font-black text-6xl md:text-8xl text-surface tracking-tighter leading-none mb-8 uppercase">ACCESO AL<br/>ARCHIVO</h2>
+<p class="text-surface-variant font-body text-lg max-w-md uppercase tracking-tight">Únete al círculo interno para lanzamientos técnicos exclusivos, acceso anticipado a prototipos y narrativas arquitectónicas.</p>
+</div>
+<div class="flex flex-col gap-8">
+<div class="relative">
+<input class="w-full bg-transparent border-b border-outline text-surface-lowest font-headline font-bold text-2xl py-4 focus:outline-none focus:border-surface transition-colors placeholder:text-outline/50 uppercase" placeholder="CORREO ELECTRÓNICO" type="email"/>
+</div>
+<button class="bg-surface text-primary py-6 px-12 font-headline font-black text-xl tracking-widest uppercase hover:bg-on-primary-fixed-variant transition-colors duration-100 self-start">
+                SUSCRIBIRSE
+            </button>
+</div>
+</div>
+</section>
+<!-- Updated Footer based on COMPONENTS_34 -->
+<footer class="bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white full-width bottom-0">
+<div class="max-w-[1920px] mx-auto flex flex-col md:flex-row justify-between items-center w-full px-8 py-12 gap-4">
+<div class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400">
+            © 2024 EL CONTAINER. ARCHITECTURAL MONOLITH.
+        </div>
+<div class="flex flex-wrap justify-center md:justify-end gap-x-8 gap-y-2">
+<a class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors duration-100" href="#">Inicio</a>
+<a class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors duration-100" href="#">Catálogo</a>
+<a class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors duration-100" href="#">Contacto</a>
+<a class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors duration-100" href="#">Instagram</a>
+<a class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors duration-100" href="#">WhatsApp</a>
+<a class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors duration-100" href="#">Facebook</a>
+</div>
+</div>
+</footer>
+</body></html>

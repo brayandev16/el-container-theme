@@ -1,0 +1,487 @@
+{%- comment -%}
+  Main Page — Contact page
+  Matches: contacto_footer_actualizado/code.html
+  Layout: 5+7 grid
+    LEFT: Page title + "Canales Directos" (WhatsApp/Instagram/Facebook) + Address
+    RIGHT: Photography Stage image + Contact form
+{%- endcomment -%}
+
+<!-- Hero Title -->
+<section class="ec-contact-hero page-width">
+  <h1 class="ec-contact-hero__title">
+    {{ section.settings.page_title | default: page.title | default: 'Contacto' }}
+  </h1>
+  <p class="ec-contact-hero__sub text-label-lg">
+    {{ section.settings.hero_sub | default: 'Conectando la visión arquitectónica con el rendimiento deportivo. Estamos a un mensaje de distancia.' }}
+  </p>
+</section>
+
+<!-- Main Grid -->
+<section class="ec-contact-layout">
+
+  <!-- LEFT: Channels -->
+  <div class="ec-contact-channels-col">
+    <h2 class="ec-contact-col-title text-label-md">Canales Directos</h2>
+
+    <div class="ec-contact-channels">
+
+      {%- if section.settings.whatsapp_number != blank -%}
+        <a
+          href="https://wa.me/{{ section.settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' }}"
+          target="_blank"
+          rel="noopener"
+          class="ec-channel ec-channel--primary"
+          id="contact-whatsapp"
+        >
+          <div>
+            <span class="ec-channel__badge text-label-md">Prioritario</span>
+            <span class="ec-channel__name">WhatsApp</span>
+          </div>
+          <span class="ec-channel__icon" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.291C18.243 1.272 15.26 0 12.053 0 5.419 0 .023 5.397.02 12.03c0 2.124.553 4.195 1.605 6.02L0 24l6.108-1.601a11.968 11.968 0 0 0 5.94 1.579h.005c6.634 0 12.03-5.397 12.033-12.032.002-3.216-1.248-6.239-3.522-8.513"/></svg>
+          </span>
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.instagram_url != blank -%}
+        <a
+          href="{{ section.settings.instagram_url }}"
+          target="_blank"
+          rel="noopener"
+          class="ec-channel ec-channel--secondary"
+          id="contact-instagram"
+        >
+          <div>
+            <span class="ec-channel__badge text-label-md">Comunidad</span>
+            <span class="ec-channel__name">Instagram</span>
+          </div>
+          <span class="ec-channel__icon" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+          </span>
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.facebook_url != blank -%}
+        <a
+          href="{{ section.settings.facebook_url }}"
+          target="_blank"
+          rel="noopener"
+          class="ec-channel ec-channel--secondary"
+          id="contact-facebook"
+        >
+          <div>
+            <span class="ec-channel__badge text-label-md">Actualizaciones</span>
+            <span class="ec-channel__name">Facebook</span>
+          </div>
+          <span class="ec-channel__icon" style="display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </span>
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.whatsapp_number == blank and section.settings.instagram_url == blank and section.settings.facebook_url == blank -%}
+        <p class="text-label-md" style="color:var(--outline);padding:2rem 0;">Configura los canales en el editor del tema.</p>
+      {%- endif -%}
+
+    </div>
+
+    {%- if section.settings.address != blank -%}
+      <div class="ec-contact-address">
+        <p class="ec-contact-address__label text-label-md">Sede Central</p>
+        <p class="ec-contact-address__text">{{ section.settings.address }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- RIGHT: Image + Form -->
+  <div class="ec-contact-form-col">
+
+    <!-- Photography Stage -->
+    {%- if section.settings.contact_image != blank -%}
+      <div class="ec-contact-stage">
+        <img
+          src="{{ section.settings.contact_image | image_url: width: 1200 }}"
+          alt="{{ section.settings.contact_image.alt | escape | default: 'El Container' }}"
+          class="ec-contact-stage__img"
+          loading="lazy"
+          width="{{ section.settings.contact_image.width }}"
+          height="{{ section.settings.contact_image.height }}"
+        >
+        <div class="ec-contact-stage__overlay"></div>
+        <span class="ec-contact-stage__caption text-label-md">Concepto 01 / Rendimiento</span>
+      </div>
+    {%- else -%}
+      <div class="ec-contact-stage">
+        <img
+          src="{{ 'ec-contact-stage.jpg' | asset_url }}"
+          alt="El Container — Concepto 01"
+          class="ec-contact-stage__img"
+          loading="lazy"
+          width="1200"
+          height="800"
+        >
+        <div class="ec-contact-stage__overlay"></div>
+        <span class="ec-contact-stage__caption text-label-md">Concepto 01 / Rendimiento</span>
+      </div>
+    {%- endif -%}
+
+    <!-- Form -->
+    <div class="ec-contact-form-wrap">
+      <h2 class="ec-contact-col-title text-label-md">Consulta Formal</h2>
+
+      {%- form 'contact', id: 'contact-form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="ec-contact-success">
+            <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+            <p>¡Gracias por tu mensaje! Te responderemos pronto.</p>
+          </div>
+        {%- endif -%}
+
+        {%- if form.errors -%}
+          <div class="ec-contact-error" role="alert">
+            <p>{{ form.errors | default_errors }}</p>
+          </div>
+        {%- endif -%}
+
+        <div class="ec-contact-form">
+
+          <div class="field-group">
+            <label class="field-label" for="contact-name">Nombre</label>
+            <input
+              type="text"
+              id="contact-name"
+              name="contact[name]"
+              class="field-input"
+              value="{{ form.name }}"
+              placeholder="SU NOMBRE AQUÍ"
+              autocomplete="name"
+            >
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="contact-email">Email</label>
+            <input
+              type="email"
+              id="contact-email"
+              name="contact[email]"
+              class="field-input"
+              value="{{ form.email }}"
+              placeholder="CORREO@ELECTRONICO.COM"
+              autocomplete="email"
+              required
+            >
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="contact-message">Mensaje</label>
+            <textarea
+              id="contact-message"
+              name="contact[body]"
+              class="field-textarea"
+              rows="4"
+              placeholder="DESCRIBA SU REQUERIMIENTO..."
+              required
+            >{{ form.body }}</textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary ec-contact-form__submit">
+            Enviar Mensaje
+          </button>
+
+        </div>
+      {%- endform -%}
+    </div>
+
+  </div>
+</section>
+
+{% stylesheet %}
+/* ========================================
+   CONTACT HERO
+   ======================================== */
+.ec-contact-hero {
+  padding-top: 5rem;
+  padding-bottom: 2rem;
+}
+
+.ec-contact-hero__title {
+  font-family: var(--font-headline);
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.ec-contact-hero__sub {
+  color: var(--outline);
+  max-width: 36rem;
+}
+
+/* ========================================
+   CONTACT LAYOUT — 5+7 Grid
+   ======================================== */
+.ec-contact-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 80svh;
+}
+
+@media (min-width: 768px) {
+  .ec-contact-layout { grid-template-columns: 5fr 7fr; }
+}
+
+/* Left column */
+.ec-contact-channels-col {
+  background: var(--surface-container-low);
+  padding: 3.5rem 2rem 4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid rgba(198,198,198,0.1);
+}
+
+@media (min-width: 768px) {
+  .ec-contact-channels-col { padding: 4rem 2.5rem 5rem; }
+}
+
+.ec-contact-col-title {
+  color: var(--outline);
+  display: block;
+  margin-bottom: 2.5rem;
+}
+
+/* Channel Cards */
+.ec-contact-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+.ec-channel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+  cursor: pointer;
+  transition: opacity 0.1s ease, transform 0.1s ease;
+}
+
+.ec-channel:hover { opacity: 0.85; transform: scale(0.99); }
+.ec-channel:active { transform: scale(0.98); }
+
+.ec-channel--primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.ec-channel--secondary {
+  background: var(--surface-container-highest);
+  color: var(--on-surface);
+}
+
+.ec-channel--secondary:hover {
+  background: var(--surface-dim);
+}
+
+.ec-channel__badge {
+  display: block;
+  opacity: 0.6;
+  margin-bottom: 0.5rem;
+}
+
+.ec-channel--primary .ec-channel__badge { color: var(--on-primary); }
+.ec-channel--secondary .ec-channel__badge { color: var(--outline); }
+
+.ec-channel__name {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.ec-channel__icon {
+  font-size: 2rem;
+}
+
+/* Address */
+.ec-contact-address {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(198,198,198,0.2);
+}
+
+.ec-contact-address__label {
+  display: block;
+  color: var(--outline);
+  margin-bottom: 1rem;
+}
+
+.ec-contact-address__text {
+  font-family: var(--font-headline);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+/* Right column */
+.ec-contact-form-col {
+  background: var(--surface);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+/* Photography Stage */
+.ec-contact-stage {
+  position: relative;
+  width: 100%;
+  height: 25rem;
+  background: var(--inverse-surface);
+  overflow: hidden;
+}
+
+.ec-contact-stage--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ec-contact-stage__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.5;
+  filter: grayscale(1) contrast(1.25);
+}
+
+.ec-contact-stage__placeholder { max-width: 120px; opacity: 0.1; }
+
+.ec-contact-stage__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+}
+
+.ec-contact-stage__caption {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  color: rgba(255,255,255,0.5);
+}
+
+/* Form */
+.ec-contact-form-wrap {
+  padding: 0 2.5rem 4rem;
+}
+
+@media (min-width: 768px) { .ec-contact-form-wrap { padding: 0 4rem 5rem; } }
+
+.ec-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.ec-contact-form__submit {
+  width: 100%;
+  padding: 1.5rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.4em;
+}
+
+@media (min-width: 480px) {
+  .ec-contact-form__submit {
+    width: auto;
+    padding: 1.5rem 4rem;
+    align-self: flex-start;
+  }
+}
+
+.ec-contact-success {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface-container);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.ec-contact-success p {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--on-surface);
+}
+
+.ec-contact-error {
+  background: rgba(186,26,26,0.08);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  font-size: 0.75rem;
+  color: var(--error);
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.main_page.name",
+  "tag": "div",
+  "class": "ec-contact-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "page_title",
+      "label": "Título de la página",
+      "default": "Contacto"
+    },
+    {
+      "type": "text",
+      "id": "hero_sub",
+      "label": "Subtítulo",
+      "default": "Conectando la visión arquitectónica con el rendimiento deportivo."
+    },
+    {
+      "type": "header",
+      "content": "Canales Directos"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "Número de WhatsApp (con código de país)"
+    },
+    {
+      "type": "text",
+      "id": "instagram_url",
+      "label": "URL de Instagram"
+    },
+    {
+      "type": "text",
+      "id": "facebook_url",
+      "label": "URL de Facebook"
+    },
+    {
+      "type": "textarea",
+      "id": "address",
+      "label": "Dirección física",
+      "default": "AVENIDA MONOLITO 404,\nDISTRITO INDUSTRIAL,\nEL CONTAINER HQ."
+    },
+    {
+      "type": "header",
+      "content": "Imagen editorial"
+    },
+    {
+      "type": "image_picker",
+      "id": "contact_image",
+      "label": "Imagen (Photography Stage)"
+    }
+  ],
+  "enabled_on": {
+    "templates": ["page"]
+  }
+}
+{% endschema %}

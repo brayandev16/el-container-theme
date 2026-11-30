@@ -1,0 +1,48 @@
+<footer class="site-footer" role="contentinfo">
+  <p class="site-footer__copy">
+    &copy; {{ 'now' | date: '%Y' }} {{ shop.name | upcase }}. ARCHITECTURAL MONOLITH.
+  </p>
+  <nav class="site-footer__links" aria-label="{{ 'general.social.follow_on' | t }}">
+    {%- for link in linklists[section.settings.menu].links -%}
+      <a href="{{ link.url }}">{{ link.title | upcase }}</a>
+    {%- endfor -%}
+    {%- if section.settings.instagram_url != blank -%}
+      <a href="{{ section.settings.instagram_url }}" target="_blank" rel="noopener">INSTAGRAM</a>
+    {%- endif -%}
+    {%- if section.settings.whatsapp_url != blank -%}
+      <a href="https://wa.me/{{ section.settings.whatsapp_url | remove: '+' | remove: ' ' | remove: '-' }}" target="_blank" rel="noopener">WHATSAPP</a>
+    {%- endif -%}
+    {%- if section.settings.facebook_url != blank -%}
+      <a href="{{ section.settings.facebook_url }}" target="_blank" rel="noopener">FACEBOOK</a>
+    {%- endif -%}
+  </nav>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "t:sections.header.settings.menu.label"
+    },
+    {
+      "type": "text",
+      "id": "instagram_url",
+      "label": "t:sections.footer.settings.instagram_url.label"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_url",
+      "label": "t:sections.footer.settings.whatsapp_url.label"
+    },
+    {
+      "type": "text",
+      "id": "facebook_url",
+      "label": "t:sections.footer.settings.facebook_url.label"
+    }
+  ]
+}
+{% endschema %}

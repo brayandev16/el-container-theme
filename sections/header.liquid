@@ -1,0 +1,88 @@
+{%- comment -%}
+  Header section — "The Architectural Monolith"
+  Sticky nav: Logo + Nav links (INICIO/CATÁLOGO/CONTACTO) + Cart/Account icons
+{%- endcomment -%}
+
+<header class="site-header" id="shopify-section-header" role="banner">
+  <!-- Logo -->
+  <a href="{{ routes.root_url }}" class="site-header__logo" aria-label="{{ shop.name }}">
+    {%- if section.settings.logo != blank -%}
+      <img
+        src="{{ section.settings.logo | image_url: width: section.settings.logo_width }}"
+        alt="{{ shop.name }}"
+        width="{{ section.settings.logo_width }}"
+        style="height: auto; max-width: 100%;"
+        loading="eager"
+      >
+    {%- else -%}
+      {{ shop.name | upcase }}
+    {%- endif -%}
+  </a>
+
+  <!-- Desktop Nav -->
+  <nav class="site-header__nav" id="main-nav" aria-label="{{ 'accessibility.nav_primary' | t }}">
+    {%- for link in linklists[section.settings.menu].links -%}
+      <a
+        href="{{ link.url }}"
+        {% if link.active or link.child_active %}class="is-active"{% endif %}
+        {% if link.current %}aria-current="page"{% endif %}
+      >{{ link.title | upcase }}</a>
+    {%- endfor -%}
+  </nav>
+
+  <!-- Actions -->
+  <div class="site-header__actions">
+    <!-- Cart -->
+    <a href="{{ routes.cart_url }}" class="site-header__icon-btn" aria-label="{{ 'sections.cart.title' | t }}">
+      <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+      {%- if cart.item_count > 0 -%}
+        <span class="visually-hidden">({{ cart.item_count }})</span>
+      {%- endif -%}
+    </a>
+    <!-- Account -->
+    {%- if shop.customer_accounts_enabled -%}
+      <a href="{{ routes.account_url }}" class="site-header__icon-btn" aria-label="{{ 'customer.account.title' | t }}">
+        <span class="material-symbols-outlined" aria-hidden="true">person</span>
+      </a>
+    {%- endif -%}
+  </div>
+</header>
+
+{% stylesheet %}
+/* Mobile menu toggle (hidden for now — nav collapses) */
+@media (max-width: 768px) {
+  .site-header { padding: 1rem 1.25rem; }
+  .site-header__logo { font-size: 1.125rem; }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "tag": "div",
+  "class": "site-header-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:sections.header.settings.logo.label"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "min": 40,
+      "max": 250,
+      "step": 5,
+      "default": 80,
+      "unit": "px",
+      "label": "Ancho del logo (Desktop)"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "t:sections.header.settings.menu.label"
+    }
+  ]
+}
+{% endschema %}

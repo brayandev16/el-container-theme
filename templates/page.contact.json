@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "eyebrow": "Contacto",
+        "intro_text": "Estamos aquí para ayudarte. Escríbenos y te responderemos a la brevedad.",
+        "email": "hola@elcontainer.com",
+        "phone": "+52 55 0000 0000",
+        "address": "Ciudad de México, México",
+        "hours": "Lun – Vie: 9am – 6pm"
+      }
+    }
+  },
+  "order": ["main"]
+}

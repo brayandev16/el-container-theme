@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Nueva Colección 2025",
+        "heading": "ESTRUCTURA EN MOVIMIENTO",
+        "subheading": "Equipamiento de alto rendimiento diseñado para los límites arquitectónicos de la forma humana. Brutalismo de lujo en cada puntada.",
+        "cta_label": "Ver Colección",
+        "cta_secondary_label": "Leer el Manifiesto",
+        "cta_secondary_url": "/pages/manifiesto",
+        "overlay_opacity": 60,
+        "min_height": 90,
+        "text_alignment": "left",
+        "show_scroll_indicator": true
+      }
+    },
+    "featured-products": {
+      "type": "featured-products",
+      "settings": {
+        "eyebrow": "Colección",
+        "title": "Novedades",
+        "products_to_show": 4,
+        "image_ratio": "portrait",
+        "show_secondary_image": true,
+        "cta_label": "Ver todo el catálogo",
+        "cta_url": "/collections/all"
+      }
+    },
+    "brand-manifesto": {
+      "type": "brand-manifesto",
+      "settings": {
+        "eyebrow": "El Principio",
+        "title": "EL PRINCIPIO DEL MONOLITO",
+        "text": "<p>Creemos que el rendimiento es una necesidad estructural. Cada prenda producida por EL CONTAINER sigue la ley del monolito: enfoque de estado único, durabilidad inquebrantable y pureza arquitectónica.</p><p>Sin elementos decorativos. Sin peso innecesario. Solo el marco esencial requerido para el máximo rendimiento humano.</p>",
+        "cta_label": "Leer el Manifiesto",
+        "cta_url": "/pages/manifiesto"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "featured-products",
+    "brand-manifesto"
+  ]
+}

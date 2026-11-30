@@ -1,0 +1,181 @@
+{
+  "settings_schema": {
+    "colors": {
+      "name": "Colores",
+      "header_brand": {
+        "content": "Paleta de marca"
+      },
+      "color_primary": {
+        "label": "Color primario"
+      },
+      "color_background": {
+        "label": "Color de fondo"
+      },
+      "color_surface": {
+        "label": "Color de superficie"
+      },
+      "color_text": {
+        "label": "Color de texto principal"
+      },
+      "color_text_secondary": {
+        "label": "Color de texto secundario"
+      }
+    },
+    "typography": {
+      "name": "Tipografía",
+      "font_headline": {
+        "label": "Fuente de titulares"
+      },
+      "font_body": {
+        "label": "Fuente de cuerpo"
+      }
+    },
+    "favicon": {
+      "name": "Favicon",
+      "favicon": {
+        "label": "Imagen del favicon (32x32px recomendado)"
+      }
+    },
+    "social_media": {
+      "name": "Redes sociales",
+      "social_instagram": {
+        "label": "URL de Instagram",
+        "info": "Ejemplo: https://instagram.com/tu_tienda"
+      },
+      "social_facebook": {
+        "label": "URL de Facebook"
+      },
+      "social_tiktok": {
+        "label": "URL de TikTok"
+      },
+      "social_whatsapp": {
+        "label": "Número de WhatsApp (con código de país)"
+      }
+    },
+    "cart": {
+      "name": "Carrito",
+      "cart_type": {
+        "label": "Tipo de carrito",
+        "options": {
+          "page": "Página completa",
+          "drawer": "Cajón lateral"
+        }
+      }
+    }
+  },
+  "sections": {
+    "header": {
+      "name": "Encabezado",
+      "settings": {
+        "logo": {
+          "label": "Logo"
+        },
+        "menu": {
+          "label": "Menú de navegación"
+        }
+      }
+    },
+    "footer": {
+      "name": "Pie de página",
+      "settings": {
+        "menu": {
+          "label": "Menú de pie de página"
+        },
+        "instagram_url": {
+          "label": "URL de Instagram"
+        },
+        "whatsapp_url": {
+          "label": "Número de WhatsApp"
+        },
+        "facebook_url": {
+          "label": "URL de Facebook"
+        }
+      }
+    },
+    "hero": {
+      "name": "Hero — Página de inicio"
+    },
+    "main_collection": {
+      "name": "Catálogo principal"
+    },
+    "main_product": {
+      "name": "Detalle de producto"
+    },
+    "main_page": {
+      "name": "Página de contacto"
+    },
+    "main_cart": {
+      "name": "Carrito"
+    },
+    "featured_products": {
+      "name": "Productos destacados"
+    },
+    "brand_manifesto": {
+      "name": "Manifiesto de marca"
+    },
+    "product_landing": {
+      "name": "Landing de producto",
+      "settings": {
+        "hero_badge_text": {
+          "label": "Texto del badge del hero"
+        },
+        "hero_subtitle": {
+          "label": "Subtítulo del hero"
+        },
+        "cta_text": {
+          "label": "Texto del botón CTA"
+        },
+        "trust_1": {
+          "label": "Trust badge 1"
+        },
+        "trust_2": {
+          "label": "Trust badge 2"
+        },
+        "trust_3": {
+          "label": "Trust badge 3"
+        },
+        "offer_badge": {
+          "label": "Badge de la oferta"
+        },
+        "offer_bg_desktop": {
+          "label": "Imagen de fondo (escritorio)"
+        },
+        "offer_bg_mobile": {
+          "label": "Imagen de fondo (móvil)"
+        },
+        "offer_heading": {
+          "label": "Título de la oferta"
+        },
+        "offer_text": {
+          "label": "Texto de la oferta"
+        },
+        "offer_note": {
+          "label": "Nota de la oferta"
+        },
+        "faq_heading": {
+          "label": "Título de preguntas frecuentes"
+        },
+        "show_related": {
+          "label": "Mostrar productos relacionados"
+        },
+        "related_heading": {
+          "label": "Título de productos relacionados"
+        }
+      },
+      "blocks": {
+        "feature": {
+          "name": "Bloque de detalle",
+          "image": "Imagen",
+          "label": "Etiqueta",
+          "heading": "Título",
+          "text": "Texto descriptivo"
+        },
+        "faq": {
+          "name": "Pregunta frecuente",
+          "question": "Pregunta",
+          "answer": "Respuesta"
+        }
+      }
+    }
+  }
+}

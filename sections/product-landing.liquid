@@ -1,0 +1,1879 @@
+{%- comment -%}
+  Product Landing Page — Conversion-focused single-column layout
+  Designed for Releasit COD Form integration.
+  Sections:
+    1. Hero — Full-width featured image + overlay with title/price/CTA
+    2. Carousel — Product images with scroll-snap + arrows + dots
+    3. Trust Bar — 3 confidence badges
+    4. Feature Blocks — Editable image+text blocks (alternating layout)
+    5. Offer Section — Dark CTA section with price highlight
+    6. FAQ Accordion — Dynamic Q&A blocks
+    7. Related Products — 4-product grid
+{%- endcomment -%}
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign product_form_id = 'product-landing-form-' | append: section.id -%}
+
+<!-- ===== HIDDEN FORM (Releasit intercepts this) ===== -->
+{%- form 'product', product, id: product_form_id, class: 'ec-landing__form visually-hidden' -%}
+  <input type="hidden" name="id" id="landing-variant-id" value="{{ current_variant.id }}">
+  <input type="hidden" name="quantity" id="landing-quantity-hidden" value="1">
+  <input type="hidden" name="return_to" value="/checkout">
+{%- endform -%}
+
+<!-- ===== 1. HERO ===== -->
+<section class="ec-landing__hero">
+  <div class="ec-landing__hero-media">
+    {%- if product.featured_image -%}
+      <img
+        src="{{ product.featured_image | image_url: width: 1600 }}"
+        alt="{{ product.featured_image.alt | escape | default: product.title }}"
+        class="ec-landing__hero-img"
+        loading="eager"
+        fetchpriority="high"
+        width="1600"
+        height="1200"
+      >
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag: 'ec-landing__hero-img' }}
+    {%- endif -%}
+    <div class="ec-landing__hero-overlay"></div>
+  </div>
+
+  <div class="ec-landing__hero-content">
+    <span class="ec-landing__hero-badge text-label-md">
+      {{ product.type | default: section.settings.hero_badge_text }}
+    </span>
+    <h1 class="ec-landing__hero-title">{{ product.title }}</h1>
+    <p class="ec-landing__hero-subtitle">
+      {{ section.settings.hero_subtitle | default: product.description | strip_html | truncate: 120 }}
+    </p>
+    <div class="ec-landing__hero-price">
+      {%- if current_variant.compare_at_price > current_variant.price -%}
+        <s class="ec-landing__hero-compare">{{ current_variant.compare_at_price | money }}</s>
+      {%- endif -%}
+      <span class="ec-landing__hero-current" id="landing-price">{{ current_variant.price | money }}</span>
+    </div>
+    <button type="button" class="btn btn-primary ec-landing__cta ec-landing__cta--hero">
+      {{ section.settings.cta_text | default: '¡Lo quiero ahora!' }}
+    </button>
+  </div>
+</section>
+
+<!-- ===== 2. CAROUSEL ===== -->
+{%- if product.images.size > 1 -%}
+<section class="ec-landing__carousel-section">
+  <div class="ec-landing__carousel-wrap">
+    <div class="ec-landing__carousel" id="landing-carousel-{{ section.id }}">
+      {%- for image in product.images -%}
+        <div class="ec-landing__carousel-slide">
+          <img
+            src="{{ image | image_url: width: 900 }}"
+            alt="{{ image.alt | escape | default: product.title }}"
+            class="ec-landing__carousel-img"
+            loading="lazy"
+            width="900"
+            height="900"
+          >
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <!-- Arrows -->
+    <button type="button" class="ec-landing__carousel-arrow ec-landing__carousel-arrow--prev" aria-label="{{ 'general.pagination.previous' | t }}">
+      <span class="material-symbols-outlined">chevron_left</span>
+    </button>
+    <button type="button" class="ec-landing__carousel-arrow ec-landing__carousel-arrow--next" aria-label="{{ 'general.pagination.next' | t }}">
+      <span class="material-symbols-outlined">chevron_right</span>
+    </button>
+
+    <!-- Dots (desktop) -->
+    <div class="ec-landing__carousel-dots">
+      {%- for image in product.images -%}
+        <button
+          type="button"
+          class="ec-landing__carousel-dot{% if forloop.first %} is-active{% endif %}"
+          aria-label="Slide {{ forloop.index }}"
+          data-slide="{{ forloop.index0 }}"
+        ></button>
+      {%- endfor -%}
+    </div>
+
+    <!-- Thumbnails (mobile) -->
+    <div class="ec-landing__carousel-thumbs">
+      {%- for image in product.images -%}
+        <div
+          class="ec-landing__carousel-thumb{% if forloop.first %} is-active{% endif %}"
+          data-slide="{{ forloop.index0 }}"
+        >
+          <img
+            src="{{ image | image_url: width: 200 }}"
+            alt="{{ image.alt | escape | default: product.title }}"
+            class="ec-landing__carousel-thumb-img"
+            loading="lazy"
+            width="200"
+            height="200"
+          >
+        </div>
+      {%- endfor -%}
+
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox (mobile fullscreen) -->
+<div class="ec-landing__lightbox" id="landing-lightbox-{{ section.id }}">
+  <div class="ec-landing__lightbox-backdrop"></div>
+  <button type="button" class="ec-landing__lightbox-close" aria-label="Close">
+    <span class="material-symbols-outlined">close</span>
+  </button>
+  <div class="ec-landing__lightbox-counter">
+    <span class="ec-landing__lightbox-current">1</span> / {{ product.images.size }}
+  </div>
+  <div class="ec-landing__lightbox-track">
+    {%- for image in product.images -%}
+      <div class="ec-landing__lightbox-slide">
+        <img
+          src="{{ image | image_url: width: 1200 }}"
+          alt="{{ image.alt | escape | default: product.title }}"
+          class="ec-landing__lightbox-img"
+          loading="lazy"
+        >
+      </div>
+    {%- endfor -%}
+  </div>
+  <button type="button" class="ec-landing__lightbox-arrow ec-landing__lightbox-arrow--prev" aria-label="Previous">
+    <span class="material-symbols-outlined">chevron_left</span>
+  </button>
+  <button type="button" class="ec-landing__lightbox-arrow ec-landing__lightbox-arrow--next" aria-label="Next">
+    <span class="material-symbols-outlined">chevron_right</span>
+  </button>
+</div>
+{%- endif -%}
+
+<!-- ===== 3. VARIANT SELECTOR (if product has options) ===== -->
+{%- if product.has_only_default_variant == false -%}
+<section class="ec-landing__variants page-width">
+  <h2 class="ec-landing__section-title">{{ 'products.select_option' | t | default: 'Elige tu opción' }}</h2>
+  {%- for option in product.options_with_values -%}
+    {%- assign option_name = option.name | downcase -%}
+    <div class="ec-landing__option-group">
+      <div class="ec-landing__option-header">
+        <span class="text-label-md">{{ option.name | upcase }}</span>
+        <span class="ec-landing__option-selected text-label-md" id="landing-selected-{{ forloop.index }}">
+          {%- if option_name == 'talla' or option_name == 'size' or option_name == 'tallas' -%}
+            {%- assign _sel_first = option.selected_value | split: ' ' | first -%}
+            {{ option.selected_value | remove_first: _sel_first | strip | upcase }}
+          {%- else -%}
+            {{ option.selected_value }}
+          {%- endif -%}
+        </span>
+      </div>
+
+      {%- if option_name == 'color' or option_name == 'colour' -%}
+        <div class="color-swatches">
+          {%- for value in option.values -%}
+            <button
+              type="button"
+              class="color-swatch{% if option.selected_value == value %} is-active{% endif %}"
+              data-option-position="{{ option.position }}"
+              data-value="{{ value }}"
+              title="{{ value }}"
+              style="background: {{ value | handleize | replace: '-', '' }};"
+            ></button>
+          {%- endfor -%}
+        </div>
+      {%- elsif option_name == 'talla' or option_name == 'size' or option_name == 'tallas' -%}
+        <!-- Two-step size selector: Category → Sizes -->
+        <div class="ec-product__category-tabs" id="landing-category-tabs-{{ option.position }}">
+          <button type="button" class="ec-product__category-tab" data-category="hombre" data-cat-pos="{{ option.position }}">HOMBRE</button>
+          <button type="button" class="ec-product__category-tab" data-category="mujer" data-cat-pos="{{ option.position }}">MUJER</button>
+          <button type="button" class="ec-product__category-tab" data-category="niños" data-cat-pos="{{ option.position }}">NIÑOS</button>
+        </div>
+        <div class="size-grid size-grid--categorized" id="landing-size-grid-cat-{{ option.position }}">
+          {%- for value in option.values -%}
+            {%- assign _fw = value | split: ' ' | first -%}
+            {%- assign _fwd = _fw | downcase -%}
+            {%- if _fwd == 'dama' or _fwd == 'damas' -%}
+              {%- assign _cat = 'mujer' -%}
+            {%- elsif _fwd == 'hombre' or _fwd == 'hombres' -%}
+              {%- assign _cat = 'hombre' -%}
+            {%- elsif _fwd == 'niño' or _fwd == 'niños' or _fwd == 'nino' or _fwd == 'ninos' -%}
+              {%- assign _cat = 'niños' -%}
+            {%- else -%}
+              {%- assign _cat = 'otro' -%}
+            {%- endif -%}
+            {%- assign _size_label = value | remove_first: _fw | strip | upcase -%}
+            <button
+              type="button"
+              class="size-btn{% if option.selected_value == value %} is-active{% endif %}"
+              data-option-position="{{ option.position }}"
+              data-value="{{ value }}"
+              data-size-category="{{ _cat }}"
+              style="display: none;"
+            >{{ _size_label }}</button>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <!-- Other option buttons -->
+        <div class="size-grid">
+          {%- for value in option.values -%}
+            <button
+              type="button"
+              class="size-btn{% if option.selected_value == value %} is-active{% endif %}"
+              data-option-position="{{ option.position }}"
+              data-value="{{ value }}"
+            >{{ value }}</button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+
+  <div class="ec-landing__option-group" style="margin-top: 1.5rem; margin-bottom: 2rem;">
+    <div class="ec-landing__option-header">
+      <span class="text-label-md">{{ 'products.quantity' | t | default: 'CANTIDAD' }}</span>
+    </div>
+    <div class="ec-quantity-selector" style="display: flex; align-items: center; border: 1px solid var(--outline); width: fit-content; border-radius: 4px;">
+      <button type="button" class="ec-qty-btn" data-action="minus" aria-label="Disminuir" style="background: none; border: none; padding: 0.75rem 1.25rem; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; color: var(--on-surface);">–</button>
+      <input type="text" inputmode="numeric" pattern="[0-9]*" id="landing-quantity-visual" value="1" style="width: 50px; text-align: center; border: none; background: transparent; font-family: var(--font-body); font-size: 1rem; color: var(--on-surface); outline: none; padding: 0;" readonly>
+      <button type="button" class="ec-qty-btn" data-action="plus" aria-label="Aumentar" style="background: none; border: none; padding: 0.75rem 1.25rem; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; color: var(--on-surface);">+</button>
+    </div>
+  </div>
+
+  <button type="button" class="btn btn-primary ec-landing__cta ec-landing__cta--variants">
+    {{ section.settings.cta_text | default: '¡Lo quiero ahora!' }}
+  </button>
+
+  {%- if section.settings.details_text != blank or section.settings.features_text != blank or section.settings.tech_text != blank -%}
+    <div class="accordion ec-landing__accordions" style="margin-top: 2.5rem; width: 100%;">
+      {%- if section.settings.details_text != blank -%}
+        <div class="accordion__item is-open">
+          <button type="button" class="accordion__trigger" aria-expanded="true" aria-controls="acc-details-body">
+            <span class="accordion__title">{{ section.settings.details_heading | default: 'Detalles del Producto' }}</span>
+            <span class="accordion__icon material-symbols-outlined" aria-hidden="true">remove</span>
+          </button>
+          <div class="accordion__body" id="acc-details-body">
+            <div class="rte">{{ section.settings.details_text }}</div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.features_text != blank -%}
+        <div class="accordion__item">
+          <button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="acc-features-body">
+            <span class="accordion__title">{{ section.settings.features_heading | default: 'Características Principales' }}</span>
+            <span class="accordion__icon material-symbols-outlined" aria-hidden="true">add</span>
+          </button>
+          <div class="accordion__body" id="acc-features-body">
+            <div class="rte">{{ section.settings.features_text }}</div>
+          </div>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.tech_text != blank -%}
+        <div class="accordion__item">
+          <button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="acc-tech-body">
+            <span class="accordion__title">{{ section.settings.tech_heading | default: 'Tecnología y Versiones' }}</span>
+            <span class="accordion__icon material-symbols-outlined" aria-hidden="true">add</span>
+          </button>
+          <div class="accordion__body" id="acc-tech-body">
+            <div class="rte">{{ section.settings.tech_text }}</div>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</section>
+{%- endif -%}
+
+<!-- ===== 4. TRUST BAR ===== -->
+<section class="ec-landing__trust">
+  <div class="ec-landing__trust-item">
+    <span class="material-symbols-outlined ec-landing__trust-icon">local_shipping</span>
+    <span class="ec-landing__trust-text">{{ section.settings.trust_1 | default: 'Envío a todo el país' }}</span>
+  </div>
+  <div class="ec-landing__trust-item">
+    <span class="material-symbols-outlined ec-landing__trust-icon">payments</span>
+    <span class="ec-landing__trust-text">{{ section.settings.trust_2 | default: 'Pago contra entrega' }}</span>
+  </div>
+  <div class="ec-landing__trust-item">
+    <span class="material-symbols-outlined ec-landing__trust-icon">verified_user</span>
+    <span class="ec-landing__trust-text">{{ section.settings.trust_3 | default: 'Garantía de calidad' }}</span>
+  </div>
+</section>
+
+<!-- ===== 5. FEATURE BLOCKS ===== -->
+{%- assign feature_blocks = section.blocks | where: 'type', 'feature' -%}
+{%- if feature_blocks.size > 0 -%}
+<section class="ec-landing__features">
+  {%- for block in feature_blocks -%}
+    <div class="ec-landing__feature{% cycle ' ec-landing__feature--normal', ' ec-landing__feature--reverse' %}" {{ block.shopify_attributes }}>
+      <div class="ec-landing__feature-media">
+        {%- if block.settings.image != blank -%}
+          <img
+            src="{{ block.settings.image | image_url: width: 800 }}"
+            alt="{{ block.settings.image.alt | escape | default: block.settings.heading }}"
+            class="ec-landing__feature-img"
+            loading="lazy"
+            width="800"
+            height="800"
+          >
+        {%- else -%}
+          {{ 'product-2' | placeholder_svg_tag: 'ec-landing__feature-img' }}
+        {%- endif -%}
+      </div>
+      <div class="ec-landing__feature-text">
+        {%- if block.settings.label != blank -%}
+          <span class="ec-landing__feature-label text-label-md">{{ block.settings.label }}</span>
+        {%- endif -%}
+        <h3 class="ec-landing__feature-heading">{{ block.settings.heading | default: 'Feature' }}</h3>
+        <p class="ec-landing__feature-desc">{{ block.settings.text }}</p>
+      </div>
+    </div>
+  {%- endfor -%}
+</section>
+{%- endif -%}
+
+<!-- ===== 6. OFFER / CTA SECTION ===== -->
+<section class="ec-landing__offer">
+  {%- if section.settings.offer_bg_desktop != blank or section.settings.offer_bg_mobile != blank -%}
+    <div class="ec-landing__offer-bg">
+      {%- if section.settings.offer_bg_desktop != blank and section.settings.offer_bg_mobile != blank -%}
+        <picture>
+          <source
+            media="(max-width: 768px)"
+            srcset="{{ section.settings.offer_bg_mobile | image_url: width: 900 }}"
+          >
+          <img
+            src="{{ section.settings.offer_bg_desktop | image_url: width: 1920 }}"
+            alt="{{ section.settings.offer_bg_desktop.alt | escape | default: 'Background' }}"
+            class="ec-landing__offer-bg-img"
+            loading="lazy"
+            width="1920"
+            height="1080"
+          >
+        </picture>
+      {%- elsif section.settings.offer_bg_desktop != blank -%}
+        <img
+          src="{{ section.settings.offer_bg_desktop | image_url: width: 1920 }}"
+          alt="{{ section.settings.offer_bg_desktop.alt | escape | default: 'Background' }}"
+          class="ec-landing__offer-bg-img"
+          loading="lazy"
+          width="1920"
+          height="1080"
+        >
+      {%- else -%}
+        <img
+          src="{{ section.settings.offer_bg_mobile | image_url: width: 900 }}"
+          alt="{{ section.settings.offer_bg_mobile.alt | escape | default: 'Background' }}"
+          class="ec-landing__offer-bg-img"
+          loading="lazy"
+          width="900"
+          height="1200"
+        >
+      {%- endif -%}
+      <div class="ec-landing__offer-overlay"></div>
+    </div>
+  {%- endif -%}
+
+  <div class="ec-landing__offer-inner">
+    <span class="ec-landing__offer-badge text-label-md">
+      {{ section.settings.offer_badge | default: 'Oferta especial' }}
+    </span>
+    <h2 class="ec-landing__offer-title">
+      {{ section.settings.offer_heading | default: product.title }}
+    </h2>
+    <p class="ec-landing__offer-desc">
+      {{ section.settings.offer_text | default: '¡No te quedes sin el tuyo! Paga al recibir tu pedido.' }}
+    </p>
+
+    <div class="ec-landing__offer-price">
+      {%- if current_variant.compare_at_price > current_variant.price -%}
+        <s class="ec-landing__offer-compare">{{ current_variant.compare_at_price | money }}</s>
+      {%- endif -%}
+      <span class="ec-landing__offer-current" id="landing-offer-price">{{ current_variant.price | money }}</span>
+    </div>
+
+    <button type="button" class="btn btn-primary ec-landing__cta ec-landing__cta--offer">
+      {{ section.settings.cta_text | default: '¡Lo quiero ahora!' }}
+    </button>
+
+    <p class="ec-landing__offer-note text-body-sm">
+      {{ section.settings.offer_note | default: 'Pagas cuando recibas tu pedido. Sin riesgos.' }}
+    </p>
+  </div>
+</section>
+
+<!-- ===== 7. FAQ ===== -->
+{%- assign faq_blocks = section.blocks | where: 'type', 'faq' -%}
+{%- if faq_blocks.size > 0 -%}
+<section class="ec-landing__faq page-width">
+  <h2 class="ec-landing__section-title">{{ section.settings.faq_heading | default: 'Preguntas frecuentes' }}</h2>
+
+  <div class="accordion ec-landing__faq-list">
+    {%- for block in faq_blocks -%}
+      <div class="accordion__item" {{ block.shopify_attributes }}>
+        <button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="faq-body-{{ block.id }}">
+          <span class="accordion__title">{{ block.settings.question }}</span>
+          <span class="accordion__icon material-symbols-outlined" aria-hidden="true">add</span>
+        </button>
+        <div class="accordion__body" id="faq-body-{{ block.id }}">
+          <p>{{ block.settings.answer }}</p>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+<!-- ===== 8. RELATED PRODUCTS ===== -->
+{%- if section.settings.show_related -%}
+<section class="ec-landing__related page-width">
+  <h2 class="ec-landing__section-title">{{ section.settings.related_heading | default: 'También te puede gustar' }}</h2>
+  <div class="ec-landing__related-grid">
+    {%- for rel in product.collections.first.products limit: 5 -%}
+      {%- unless rel.id == product.id -%}
+        <a href="{{ rel.url }}" class="ec-landing__related-card">
+          <div class="ec-landing__related-img-wrap">
+            {%- if rel.featured_image -%}
+              <img
+                src="{{ rel.featured_image | image_url: width: 400 }}"
+                alt="{{ rel.featured_image.alt | escape | default: rel.title }}"
+                class="ec-landing__related-img"
+                loading="lazy"
+              >
+            {%- else -%}
+              {{ 'product-2' | placeholder_svg_tag: 'ec-landing__related-img' }}
+            {%- endif -%}
+          </div>
+          <div class="ec-landing__related-info">
+            <h4 class="ec-landing__related-name">{{ rel.title | upcase }}</h4>
+            <p class="ec-landing__related-price text-label-md">{{ rel.price | money }}</p>
+          </div>
+        </a>
+      {%- endunless -%}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% stylesheet %}
+/* ========================================
+   LANDING PAGE — SINGLE COLUMN CONVERSION
+   ======================================== */
+
+/* ----- ROOT WRAPPER ----- */
+.ec-landing-wrapper {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* ----- HERO ----- */
+.ec-landing__hero {
+  position: relative;
+  min-height: 90svh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+@media (max-width: 480px) {
+  .ec-landing__hero {
+    min-height: 100svh;
+  }
+}
+
+.ec-landing__hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.ec-landing__hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ec-landing__hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.85) 0%,
+    rgba(0, 0, 0, 0.4) 40%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+}
+
+.ec-landing__hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 3rem 1.5rem 4rem;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (max-width: 480px) {
+  .ec-landing__hero-content {
+    padding: 2rem 1.25rem 3rem;
+    gap: 0.75rem;
+  }
+}
+
+.ec-landing__hero-badge {
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.4em;
+}
+
+.ec-landing__hero-title {
+  font-family: var(--font-headline);
+  font-size: clamp(1.75rem, 7vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.ec-landing__hero-subtitle {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+@media (max-width: 480px) {
+  .ec-landing__hero-subtitle {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+}
+
+.ec-landing__hero-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.ec-landing__hero-compare {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 1.125rem;
+  text-decoration: line-through;
+}
+
+.ec-landing__hero-current {
+  font-family: var(--font-headline);
+  font-size: 2.25rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 480px) {
+  .ec-landing__hero-current {
+    font-size: 1.75rem;
+  }
+}
+
+.ec-landing__cta--hero {
+  margin-top: 1rem;
+  padding: 1.5rem 3rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  background: #ffffff;
+  color: #000000;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ec-landing__cta--hero:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  background: #ffffff;
+  color: #000000;
+}
+
+@media (max-width: 480px) {
+  .ec-landing__cta--hero {
+    padding: 1.125rem 2rem;
+    font-size: 0.8125rem;
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+/* ----- CAROUSEL ----- */
+.ec-landing__carousel-section {
+  background: var(--surface);
+  padding: 2rem 0;
+}
+
+.ec-landing__carousel-wrap {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.ec-landing__carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: 0;
+}
+
+.ec-landing__carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.ec-landing__carousel-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+.ec-landing__carousel-img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: cover;
+}
+
+.ec-landing__carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 3rem;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  z-index: 3;
+}
+
+@media (max-width: 480px) {
+  .ec-landing__carousel-arrow {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+.ec-landing__carousel-arrow:hover {
+  background: #ffffff;
+}
+
+.ec-landing__carousel-arrow--prev { left: 0.75rem; }
+.ec-landing__carousel-arrow--next { right: 0.75rem; }
+
+.ec-landing__carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.25rem 0 0.5rem;
+}
+
+.ec-landing__carousel-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--outline-variant);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  padding: 0;
+}
+
+.ec-landing__carousel-dot.is-active {
+  background: var(--primary);
+  transform: scale(1.25);
+}
+
+/* Thumbnails — mobile gallery */
+.ec-landing__carousel-thumbs {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .ec-landing__carousel-dots { display: none; }
+
+  .ec-landing__carousel-thumbs {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem 0;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ec-landing__carousel-thumbs::-webkit-scrollbar { display: none; }
+
+  .ec-landing__carousel-wrap {
+    padding: 0 1rem;
+  }
+
+  .ec-landing__carousel {
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .ec-landing__carousel-img {
+    aspect-ratio: 1 / 1 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: calc(100vw - 2rem);
+    object-fit: cover;
+    cursor: zoom-in;
+    display: block;
+  }
+
+  .ec-landing__carousel-arrow {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 6px;
+  }
+
+  .ec-landing__carousel-section {
+    background: var(--surface);
+    padding: 1.5rem 0 0.5rem;
+  }
+}
+
+.ec-landing__carousel-thumb {
+  flex: 0 0 5.5rem;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: var(--surface-container-high);
+  opacity: 0.7;
+  transition: opacity 0.3s ease, border-color 0.3s ease;
+  scroll-snap-align: start;
+  border-radius: 4px;
+}
+
+.ec-landing__carousel-thumb:hover { opacity: 1; }
+
+.ec-landing__carousel-thumb.is-active {
+  opacity: 1;
+  border-color: var(--primary);
+}
+
+.ec-landing__carousel-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.ec-landing__carousel-thumb:hover .ec-landing__carousel-thumb-img {
+  transform: scale(1.05);
+}
+
+/* ----- LIGHTBOX (mobile fullscreen) ----- */
+.ec-landing__lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ec-landing__lightbox.is-open {
+  display: flex;
+}
+
+.ec-landing__lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+}
+
+.ec-landing__lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.75rem;
+  cursor: pointer;
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease;
+}
+
+.ec-landing__lightbox-close:hover { opacity: 0.7; }
+
+.ec-landing__lightbox-counter {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 10;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.ec-landing__lightbox-track {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ec-landing__lightbox-track::-webkit-scrollbar { display: none; }
+
+.ec-landing__lightbox-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+}
+
+.ec-landing__lightbox-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.ec-landing__lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ec-landing__lightbox-arrow:hover { background: rgba(255, 255, 255, 0.3); }
+.ec-landing__lightbox-arrow--prev { left: 0.5rem; }
+.ec-landing__lightbox-arrow--next { right: 0.5rem; }
+
+@media (min-width: 769px) {
+  .ec-landing__lightbox-arrow,
+  .ec-landing__lightbox-close,
+  .ec-landing__lightbox-counter { display: none; }
+}
+
+/* ----- TRUST BAR ----- */
+.ec-landing__trust {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2.5rem 1.5rem;
+  background: var(--surface-container-low);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 480px) {
+  .ec-landing__trust {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 2rem 1.25rem;
+  }
+}
+
+.ec-landing__trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.ec-landing__trust-icon {
+  font-size: 1.5rem;
+  color: var(--primary);
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.ec-landing__trust-text {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+}
+
+/* ----- VARIANTS ----- */
+.ec-landing__variants {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (max-width: 480px) {
+  .ec-landing__variants {
+    padding: 2rem 1.25rem;
+    gap: 1.5rem;
+  }
+}
+
+.ec-landing__option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ec-landing__option-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ec-landing__option-selected {
+  color: var(--outline);
+}
+
+/* Category Tabs — Two-step size selector */
+.ec-product__category-tabs {
+  display: flex;
+  border: 1px solid var(--outline-variant, rgba(119,119,119,0.2));
+}
+
+.ec-product__category-tab {
+  flex: 1;
+  padding: 0.875rem 1rem;
+  font-family: var(--font-headline);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--outline-variant, rgba(119,119,119,0.2));
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+  color: var(--on-surface-variant, #666);
+}
+
+.ec-product__category-tab:last-child { border-right: none; }
+
+.ec-product__category-tab:hover {
+  background: var(--surface-container, rgba(0,0,0,0.04));
+}
+
+.ec-product__category-tab.is-active {
+  background: var(--inverse-surface, #1a1a1a);
+  color: var(--inverse-on-surface, #fff);
+}
+
+.size-grid--categorized { min-height: 2.5rem; }
+
+.ec-landing__cta--variants {
+  width: 100%;
+  padding: 1.5rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  margin-top: 0.5rem;
+}
+
+/* Accordion list styling */
+.accordion__body ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style-type: disc;
+}
+.accordion__body li {
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  line-height: 1.7;
+  margin-bottom: 0.25rem;
+}
+.accordion__body li:last-child {
+  margin-bottom: 0;
+}
+
+/* ----- SECTION TITLE ----- */
+.ec-landing__section-title {
+  font-family: var(--font-headline);
+  font-size: clamp(1.25rem, 4vw, 2.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+@media (max-width: 480px) {
+  .ec-landing__section-title {
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* ----- FEATURE BLOCKS ----- */
+.ec-landing__features {
+  padding: 0;
+}
+
+.ec-landing__feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 500px;
+}
+
+@media (max-width: 768px) {
+  .ec-landing__feature {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+}
+
+.ec-landing__feature--reverse .ec-landing__feature-media {
+  order: 2;
+}
+
+.ec-landing__feature--reverse .ec-landing__feature-text {
+  order: 1;
+}
+
+@media (max-width: 768px) {
+  .ec-landing__feature--reverse .ec-landing__feature-media,
+  .ec-landing__feature--reverse .ec-landing__feature-text {
+    order: unset;
+  }
+}
+
+.ec-landing__feature-media {
+  overflow: hidden;
+  background: var(--surface-container);
+}
+
+.ec-landing__feature-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.ec-landing__feature:hover .ec-landing__feature-img {
+  transform: scale(1.03);
+}
+
+.ec-landing__feature-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 3.5rem;
+  background: var(--surface);
+  gap: 1rem;
+}
+
+@media (max-width: 768px) {
+  .ec-landing__feature-text {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ec-landing__feature-text {
+    padding: 2rem 1.25rem;
+    gap: 0.75rem;
+  }
+}
+
+.ec-landing__feature-label {
+  color: var(--outline);
+}
+
+.ec-landing__feature-heading {
+  font-family: var(--font-headline);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.ec-landing__feature-desc {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  line-height: 1.8;
+  max-width: 420px;
+}
+
+/* ----- OFFER SECTION ----- */
+.ec-landing__offer {
+  position: relative;
+  overflow: hidden;
+  background: var(--inverse-surface);
+  padding: 5rem 2rem;
+}
+
+.ec-landing__offer-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ec-landing__offer-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.ec-landing__offer-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.55) 50%,
+    rgba(0, 0, 0, 0.75) 100%
+  );
+}
+
+@media (max-width: 480px) {
+  .ec-landing__offer {
+    padding: 3rem 1.25rem;
+  }
+}
+
+.ec-landing__offer-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.ec-landing__offer-badge {
+  color: rgba(255, 255, 255, 0.8);
+  letter-spacing: 0.4em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.ec-landing__offer-title {
+  font-family: var(--font-headline);
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  line-height: 1;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.ec-landing__offer-desc {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.8;
+  max-width: 480px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.ec-landing__offer-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0.5rem 0;
+}
+
+.ec-landing__offer-compare {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 1.25rem;
+  text-decoration: line-through;
+}
+
+.ec-landing__offer-current {
+  font-family: var(--font-headline);
+  font-size: 3rem;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 480px) {
+  .ec-landing__offer-current {
+    font-size: 2.25rem;
+  }
+}
+
+.ec-landing__cta--offer {
+  padding: 1.5rem 3.5rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  background: #ffffff;
+  color: #000000;
+  margin-top: 0.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ec-landing__cta--offer:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  background: #ffffff;
+  color: #000000;
+}
+
+@media (max-width: 480px) {
+  .ec-landing__cta--offer {
+    padding: 1.125rem 2rem;
+    width: 100%;
+    max-width: 320px;
+  }
+}
+
+.ec-landing__offer-note {
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* ----- FAQ ----- */
+.ec-landing__faq {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 4rem 2rem 5rem;
+}
+
+@media (max-width: 480px) {
+  .ec-landing__faq {
+    padding: 2.5rem 1.25rem 3rem;
+  }
+}
+
+/* ----- RELATED PRODUCTS ----- */
+.ec-landing__related {
+  padding: 4rem 2rem 5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 480px) {
+  .ec-landing__related {
+    padding: 2.5rem 1.25rem 3rem;
+  }
+}
+
+.ec-landing__related-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.25rem;
+}
+
+@media (min-width: 768px) {
+  .ec-landing__related-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.ec-landing__related-card {
+  background: var(--surface-container);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: background 0.2s ease;
+}
+
+.ec-landing__related-card:hover {
+  background: var(--surface-container-high);
+}
+
+.ec-landing__related-img-wrap {
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--surface-container-high);
+}
+
+.ec-landing__related-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.ec-landing__related-card:hover .ec-landing__related-img {
+  transform: scale(1.05);
+}
+
+.ec-landing__related-name {
+  font-family: var(--font-headline);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.ec-landing__related-price {
+  color: var(--outline);
+  margin-top: 0.25rem;
+}
+{% endstylesheet %}
+
+<script>
+(function() {
+  var sectionId = '{{ section.id }}';
+
+  // ===== CAROUSEL =====
+  var carousel = document.getElementById('landing-carousel-' + sectionId);
+  if (carousel) {
+    var wrap = carousel.closest('.ec-landing__carousel-wrap');
+    var prevBtn = wrap.querySelector('.ec-landing__carousel-arrow--prev');
+    var nextBtn = wrap.querySelector('.ec-landing__carousel-arrow--next');
+    var dots = wrap.querySelectorAll('.ec-landing__carousel-dot');
+    var slides = carousel.querySelectorAll('.ec-landing__carousel-slide');
+    var slideCount = slides.length;
+
+    function getSlideWidth() {
+      return slides[0] ? slides[0].offsetWidth : carousel.offsetWidth;
+    }
+
+    var thumbs = wrap.querySelectorAll('.ec-landing__carousel-thumb');
+
+    function updateDots() {
+      var scrollLeft = carousel.scrollLeft;
+      var slideWidth = getSlideWidth();
+      var current = Math.round(scrollLeft / slideWidth);
+      dots.forEach(function(dot, i) {
+        dot.classList.toggle('is-active', i === current);
+      });
+      thumbs.forEach(function(thumb, i) {
+        thumb.classList.toggle('is-active', i === current);
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function() {
+        carousel.scrollBy({ left: -getSlideWidth(), behavior: 'smooth' });
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function() {
+        carousel.scrollBy({ left: getSlideWidth(), behavior: 'smooth' });
+      });
+    }
+
+    dots.forEach(function(dot) {
+      dot.addEventListener('click', function() {
+        var idx = parseInt(dot.getAttribute('data-slide'), 10);
+        carousel.scrollTo({ left: idx * getSlideWidth(), behavior: 'smooth' });
+      });
+    });
+
+    thumbs.forEach(function(thumb) {
+      thumb.addEventListener('click', function() {
+        var idx = parseInt(thumb.getAttribute('data-slide'), 10);
+        carousel.scrollTo({ left: idx * getSlideWidth(), behavior: 'smooth' });
+      });
+    });
+
+    carousel.addEventListener('scroll', updateDots);
+
+    // ===== LIGHTBOX (mobile) =====
+    var lightbox = document.getElementById('landing-lightbox-' + sectionId);
+    if (lightbox) {
+      var lbTrack = lightbox.querySelector('.ec-landing__lightbox-track');
+      var lbSlides = lightbox.querySelectorAll('.ec-landing__lightbox-slide');
+      var lbCounter = lightbox.querySelector('.ec-landing__lightbox-current');
+      var lbPrev = lightbox.querySelector('.ec-landing__lightbox-arrow--prev');
+      var lbNext = lightbox.querySelector('.ec-landing__lightbox-arrow--next');
+      var lbClose = lightbox.querySelector('.ec-landing__lightbox-close');
+      var lbBackdrop = lightbox.querySelector('.ec-landing__lightbox-backdrop');
+
+      function openLightbox(index) {
+        if (window.innerWidth > 768) return;
+        lightbox.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(function() {
+          lbTrack.scrollTo({ left: index * lbTrack.offsetWidth, behavior: 'instant' });
+        }, 10);
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+
+      function updateLbCounter() {
+        var idx = Math.round(lbTrack.scrollLeft / lbTrack.offsetWidth);
+        if (lbCounter) lbCounter.textContent = (idx + 1);
+      }
+
+      // Tap on carousel image → open lightbox
+      slides.forEach(function(slide, i) {
+        slide.addEventListener('click', function() {
+          openLightbox(i);
+        });
+      });
+
+      // Close handlers
+      lbClose.addEventListener('click', closeLightbox);
+      lbBackdrop.addEventListener('click', closeLightbox);
+
+      // Arrow nav
+      lbPrev.addEventListener('click', function() {
+        lbTrack.scrollBy({ left: -lbTrack.offsetWidth, behavior: 'smooth' });
+      });
+      lbNext.addEventListener('click', function() {
+        lbTrack.scrollBy({ left: lbTrack.offsetWidth, behavior: 'smooth' });
+      });
+
+      lbTrack.addEventListener('scroll', updateLbCounter);
+
+      // ESC key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+          closeLightbox();
+        }
+      });
+    }
+  }
+
+  // ===== CTA → RELEASIT =====
+  var landingForm = document.getElementById('{{ product_form_id }}');
+  document.querySelectorAll('.ec-landing__cta').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.preventDefault();
+      if (landingForm) {
+        // Try requestSubmit first (triggers validation + Releasit intercept)
+        if (typeof landingForm.requestSubmit === 'function') {
+          landingForm.requestSubmit();
+        } else {
+          landingForm.submit();
+        }
+      }
+    });
+  });
+
+  // ===== VARIANT SELECTION =====
+  var variantInput = document.getElementById('landing-variant-id');
+  var priceEl = document.getElementById('landing-price');
+  var offerPriceEl = document.getElementById('landing-offer-price');
+  var variants = {{ product.variants | json }};
+
+  function getSelectedOptions() {
+    var opts = {};
+    document.querySelectorAll('.ec-landing__variants [data-option-position]').forEach(function(btn) {
+      if (btn.classList.contains('is-active')) {
+        opts[btn.getAttribute('data-option-position')] = btn.getAttribute('data-value');
+      }
+    });
+    return opts;
+  }
+
+  function findVariant(opts) {
+    return variants.find(function(v) {
+      return (
+        (v.option1 == null || v.option1 == opts['1']) &&
+        (v.option2 == null || v.option2 == opts['2']) &&
+        (v.option3 == null || v.option3 == opts['3'])
+      );
+    });
+  }
+
+  function formatMoney(cents) {
+    return '$' + (cents / 100).toLocaleString('es-CO', {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0
+    });
+  }
+
+  function updateVariant(btn) {
+    var pos = btn.getAttribute('data-option-position');
+
+    // Toggle active in same group
+    document.querySelectorAll('.ec-landing__variants [data-option-position="' + pos + '"]').forEach(function(b) {
+      b.classList.remove('is-active');
+    });
+    btn.classList.add('is-active');
+
+    // Update selected label
+    var selectedEl = document.getElementById('landing-selected-' + pos);
+    if (selectedEl) {
+      if (btn.hasAttribute('data-size-category')) {
+        selectedEl.textContent = btn.textContent.trim();
+      } else {
+        selectedEl.textContent = btn.getAttribute('data-value');
+      }
+    }
+
+    // Find matching variant
+    var variant = findVariant(getSelectedOptions());
+    if (variant) {
+      if (variantInput) variantInput.value = variant.id;
+
+      var price = formatMoney(variant.price);
+      if (priceEl) priceEl.textContent = price;
+      if (offerPriceEl) offerPriceEl.textContent = price;
+    }
+  }
+
+  document.querySelectorAll('.ec-landing__variants [data-option-position]').forEach(function(btn) {
+    btn.addEventListener('click', function() { updateVariant(btn); });
+  });
+
+  // Category tab logic for two-step size selector
+  document.querySelectorAll('.ec-landing__variants .ec-product__category-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var pos = tab.getAttribute('data-cat-pos');
+      tab.closest('.ec-product__category-tabs').querySelectorAll('.ec-product__category-tab').forEach(function(t) {
+        t.classList.remove('is-active');
+      });
+      tab.classList.add('is-active');
+
+      var category = tab.getAttribute('data-category');
+      var grid = document.getElementById('landing-size-grid-cat-' + pos);
+      if (!grid) return;
+
+      grid.querySelectorAll('.size-btn').forEach(function(btn) {
+        if (btn.getAttribute('data-size-category') === category) {
+          btn.style.display = '';
+        } else {
+          btn.style.display = 'none';
+          btn.classList.remove('is-active');
+        }
+      });
+
+      // Auto-select first visible size if none is active in this category
+      var visible = grid.querySelectorAll('.size-btn[data-size-category="' + category + '"]');
+      var hasActive = Array.from(visible).some(function(b) { return b.classList.contains('is-active'); });
+      if (!hasActive && visible.length > 0) {
+        updateVariant(visible[0]);
+      }
+    });
+  });
+
+  // Auto-detect category on page load from the selected variant
+  (function() {
+    document.querySelectorAll('.ec-landing__variants .size-grid--categorized').forEach(function(grid) {
+      var activeBtn = grid.querySelector('.size-btn.is-active');
+      if (activeBtn) {
+        var cat = activeBtn.getAttribute('data-size-category');
+        var pos = activeBtn.getAttribute('data-option-position');
+        var tabContainer = document.getElementById('landing-category-tabs-' + pos);
+        if (tabContainer) {
+          var matchTab = tabContainer.querySelector('[data-category="' + cat + '"]');
+          if (matchTab) matchTab.click();
+        }
+      }
+    });
+  })();
+
+  // ===== ACCORDION =====
+  document.querySelectorAll('.accordion__trigger').forEach(function(trigger) {
+    if (trigger._ecBound) return;
+    trigger._ecBound = true;
+    trigger.addEventListener('click', function() {
+      var item = trigger.closest('.accordion__item');
+      var isOpen = item.classList.contains('is-open');
+      item.classList.toggle('is-open', !isOpen);
+      trigger.setAttribute('aria-expanded', !isOpen);
+      var icon = trigger.querySelector('.accordion__icon');
+      if (icon) icon.textContent = isOpen ? 'add' : 'remove';
+    });
+  });
+
+  // ===== QUANTITY SYNC =====
+  var qtyVisual = document.getElementById('landing-quantity-visual');
+  var qtyHidden = document.getElementById('landing-quantity-hidden');
+  document.querySelectorAll('.ec-qty-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      if (!qtyVisual || !qtyHidden) return;
+      var currentVal = parseInt(qtyVisual.value) || 1;
+      var newVal = currentVal;
+      if (btn.getAttribute('data-action') === 'plus') {
+        newVal = currentVal + 1;
+      } else if (btn.getAttribute('data-action') === 'minus' && currentVal > 1) {
+        newVal = currentVal - 1;
+      }
+      qtyVisual.value = newVal;
+      qtyHidden.value = newVal;
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.product_landing.name",
+  "tag": "div",
+  "class": "ec-landing-wrapper",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "text",
+      "id": "hero_badge_text",
+      "label": "t:sections.product_landing.settings.hero_badge_text.label",
+      "default": "Colección 2026"
+    },
+    {
+      "type": "textarea",
+      "id": "hero_subtitle",
+      "label": "t:sections.product_landing.settings.hero_subtitle.label"
+    },
+    {
+      "type": "text",
+      "id": "cta_text",
+      "label": "t:sections.product_landing.settings.cta_text.label",
+      "default": "¡Lo quiero ahora!"
+    },
+    {
+      "type": "header",
+      "content": "Trust bar"
+    },
+    {
+      "type": "text",
+      "id": "trust_1",
+      "label": "t:sections.product_landing.settings.trust_1.label",
+      "default": "Envío a todo el país"
+    },
+    {
+      "type": "text",
+      "id": "trust_2",
+      "label": "t:sections.product_landing.settings.trust_2.label",
+      "default": "Pago contra entrega"
+    },
+    {
+      "type": "text",
+      "id": "trust_3",
+      "label": "t:sections.product_landing.settings.trust_3.label",
+      "default": "Garantía de calidad"
+    },
+    {
+      "type": "header",
+      "content": "Offer section"
+    },
+    {
+      "type": "image_picker",
+      "id": "offer_bg_desktop",
+      "label": "t:sections.product_landing.settings.offer_bg_desktop.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "offer_bg_mobile",
+      "label": "t:sections.product_landing.settings.offer_bg_mobile.label"
+    },
+    {
+      "type": "text",
+      "id": "offer_badge",
+      "label": "t:sections.product_landing.settings.offer_badge.label",
+      "default": "Oferta especial"
+    },
+    {
+      "type": "text",
+      "id": "offer_heading",
+      "label": "t:sections.product_landing.settings.offer_heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "offer_text",
+      "label": "t:sections.product_landing.settings.offer_text.label",
+      "default": "¡No te quedes sin el tuyo! Paga al recibir tu pedido."
+    },
+    {
+      "type": "textarea",
+      "id": "offer_note",
+      "label": "t:sections.product_landing.settings.offer_note.label",
+      "default": "Pagas cuando recibas tu pedido. Sin riesgos."
+    },
+    {
+      "type": "header",
+      "content": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "t:sections.product_landing.settings.faq_heading.label",
+      "default": "Preguntas frecuentes"
+    },
+    {
+      "type": "header",
+      "content": "Related products"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related",
+      "default": true,
+      "label": "t:sections.product_landing.settings.show_related.label"
+    },
+    {
+      "type": "text",
+      "id": "related_heading",
+      "label": "t:sections.product_landing.settings.related_heading.label",
+      "default": "También te puede gustar"
+    },
+    {
+      "type": "header",
+      "content": "Detalles del Producto (Acordeón)"
+    },
+    {
+      "type": "text",
+      "id": "details_heading",
+      "label": "Detalles - Título",
+      "default": "Detalles de la Prenda"
+    },
+    {
+      "type": "richtext",
+      "id": "details_text",
+      "label": "Detalles - Contenido",
+      "default": "<p>La camiseta de Colombia se caracteriza por su color amarillo vibrante, un patrón de alas de mariposa inspirado en el realismo mágico, y detalles en azul y rojo en cuello y mangas que representan los colores de la bandera nacional. Incluye el escudo de la Federación Colombiana de Fútbol en el pecho y las tres franjas rojas de Adidas en los hombros. La parte trasera de la camiseta tiene la palabra \"COLOMBIA\" escrita en la zona del cuello.</p>"
+    },
+    {
+      "type": "text",
+      "id": "features_heading",
+      "label": "Características - Título",
+      "default": "Características principales"
+    },
+    {
+      "type": "richtext",
+      "id": "features_text",
+      "label": "Características - Contenido",
+      "default": "<ul><li><strong>Color base:</strong> Amarillo vibrante.</li><li><strong>Diseño principal:</strong> Patrón de alas de mariposa en un tono sutil que evoca el realismo mágico y la biodiversidad colombiana.</li><li><strong>Detalles de la bandera:</strong> Toques de azul y rojo en el cuello y las mangas.</li><li><strong>Escudo:</strong> El escudo de la Federación Colombiana de Fútbol está en el pecho.</li><li><strong>Logo de Adidas:</strong> Las tres franjas características de Adidas están en los hombros en color rojo.</li><li><strong>Texto en la espalda:</strong> La palabra \"COLOMBIA\" está escrita en mayúsculas en la parte superior de la espalda.</li></ul>"
+    },
+    {
+      "type": "text",
+      "id": "tech_heading",
+      "label": "Tecnología - Título",
+      "default": "Tecnología y versiones"
+    },
+    {
+      "type": "richtext",
+      "id": "tech_text",
+      "label": "Tecnología - Contenido",
+      "default": "<p><strong>Tecnología:</strong> La versión para jugadores utiliza tecnologías como Climacool (en versiones antiguas) o HEAT.RDY/AEROREADY para mejorar la transpirabilidad, mantener al jugador fresco y seco.</p><p><strong>Versiones:</strong> La prenda se comercializa en dos versiones: la de aficionado y la de jugador, que tiene diferencias en la textura, el relieve y los acabados.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "t:sections.product_landing.blocks.feature.name",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.product_landing.blocks.feature.image"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.product_landing.blocks.feature.label",
+          "default": "Detalle"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.product_landing.blocks.feature.heading",
+          "default": "Calidad premium"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "t:sections.product_landing.blocks.feature.text",
+          "default": "Materiales de la más alta calidad seleccionados para garantizar durabilidad y comodidad."
+        }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "t:sections.product_landing.blocks.faq.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "t:sections.product_landing.blocks.faq.question",
+          "default": "¿Cómo funciona el pago contra entrega?"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "t:sections.product_landing.blocks.faq.answer",
+          "default": "Realizas tu pedido, te contactamos para confirmar y pagas al recibir tu producto en la puerta de tu casa."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product_landing.name",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "label": "Material",
+            "heading": "Calidad premium",
+            "text": "Materiales de la más alta calidad seleccionados para garantizar durabilidad y comodidad."
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "label": "Diseño",
+            "heading": "Atención al detalle",
+            "text": "Cada pieza es diseñada con precisión para ofrecer estilo y funcionalidad."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cómo funciona el pago contra entrega?",
+            "answer": "Realizas tu pedido, te contactamos para confirmar y pagas al recibir tu producto en la puerta de tu casa."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "¿Cuánto tarda el envío?",
+            "answer": "El tiempo de entrega es de 3 a 5 días hábiles dependiendo de tu ubicación."
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "¿Puedo hacer cambios o devoluciones?",
+            "answer": "Sí, tienes 30 días después de recibir tu pedido para solicitar cambio o devolución."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface": "#f9f9f9",
+                        "on-tertiary-container": "#ffffff",
+                        "primary-fixed-dim": "#474747",
+                        "on-secondary-fixed-variant": "#3c3b3b",
+                        "primary-fixed": "#5e5e5e",
+                        "tertiary-fixed-dim": "#474747",
+                        "on-tertiary-fixed": "#ffffff",
+                        "outline": "#777777",
+                        "on-tertiary": "#e4e2e1",
+                        "background": "#f9f9f9",
+                        "surface-container-low": "#f3f3f3",
+                        "on-surface-variant": "#474747",
+                        "secondary": "#5f5e5e",
+                        "surface-container": "#eeeeee",
+                        "secondary-container": "#d6d4d3",
+                        "on-background": "#1b1b1b",
+                        "on-primary-fixed": "#ffffff",
+                        "on-primary-fixed-variant": "#e2e2e2",
+                        "surface-container-high": "#e8e8e8",
+                        "inverse-surface": "#303030",
+                        "error": "#ba1a1a",
+                        "tertiary": "#3b3b3b",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f9f9f9",
+                        "inverse-primary": "#c6c6c6",
+                        "on-error-container": "#410002",
+                        "on-tertiary-fixed-variant": "#e4e2e1",
+                        "primary-container": "#3b3b3b",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#dadada",
+                        "surface-container-highest": "#e2e2e2",
+                        "tertiary-fixed": "#5f5e5e",
+                        "on-secondary": "#ffffff",
+                        "on-surface": "#1b1b1b",
+                        "tertiary-container": "#757474",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#1c1b1b",
+                        "outline-variant": "#c6c6c6",
+                        "primary": "#000000",
+                        "inverse-on-surface": "#f1f1f1",
+                        "secondary-fixed": "#c8c6c5",
+                        "surface-tint": "#5e5e5e",
+                        "secondary-fixed-dim": "#adabaa",
+                        "on-primary": "#e2e2e2",
+                        "on-primary-container": "#ffffff",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "surface-variant": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9f9; color: #1b1b1b; }
+        h1, h2, h3 { font-family: 'Manrope', sans-serif; }
+        .product-image-tint {
+            mix-blend-mode: multiply;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-[#f9f9f9] dark:bg-[#000000] docked full-width top-0 z-50 flex justify-between items-center w-full px-8 py-6 max-w-[1920px] mx-auto sticky">
+<div class="text-3xl font-black tracking-tighter text-[#000000] dark:text-[#f9f9f9] font-['Manrope'] uppercase">
+        EL CONTAINER
+    </div>
+<div class="hidden md:flex gap-12 items-center">
+<a class="font-['Manrope'] font-black tracking-tighter uppercase text-[#777777] dark:text-[#c6c6c6] hover:text-black dark:hover:text-white transition-colors duration-100" href="#">INICIO</a>
+<a class="font-['Manrope'] font-black tracking-tighter uppercase text-[#777777] dark:text-[#c6c6c6] hover:text-black dark:hover:text-white transition-colors duration-100" href="#">CATÁLOGO</a>
+<a class="font-['Manrope'] font-black tracking-tighter uppercase text-[#777777] dark:text-[#c6c6c6] hover:text-black dark:hover:text-white transition-colors duration-100" href="#">CONTACTO</a>
+</div>
+<div class="flex gap-6 items-center">
+<button class="material-symbols-outlined text-primary">shopping_bag</button>
+<button class="material-symbols-outlined text-primary">person</button>
+</div>
+</nav>
+<main class="max-w-[1920px] mx-auto">
+<!-- Hero Section / Product Overview -->
+<section class="flex flex-col md:flex-row w-full min-h-screen">
+<!-- Left: Imagery Gallery -->
+<div class="w-full md:w-2/3 bg-surface-container flex flex-col gap-0">
+<div class="aspect-[4/5] w-full overflow-hidden relative">
+<img alt="vista frontal de una chaqueta técnica oscura para la lluvia sobre un fondo minimalista de hormigón arquitectónico" class="w-full h-full object-cover grayscale brightness-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA3NROaFhwa6Juw19PS2dnIR99fUuSbCyjnvaUi9LNUf0wMQ3oQDExO9qSPDr-kGPQGNnD2b6SdbK0VQVfQBnqPrpCHnInNLdokK9iry-n28IN3YGJ2bqlhOhH_NyjX_PkaTHoEZu9OoRybj7v7YSJ12G02dx5NyfTHEfoYeD8JXFvd5O-jjf4ZAF8iit3kzFVeGtl2pD7sb44Ou2518XBD3-TSSRil9-I4KNFjRWHp64nkVQRQdStxZQWQmraEdvOlL2sm6ZPcGZJz"/>
+<div class="absolute inset-0 bg-[#0a1a2f]/20 product-image-tint pointer-events-none"></div>
+</div>
+<div class="grid grid-cols-2">
+<div class="aspect-square bg-surface-container-high overflow-hidden relative">
+<img alt="primer plano del detalle del tejido impermeable de alto rendimiento en azul medianoche profundo" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvNhxxTxz10RAnv34ADcIqifpj5evnpbrhxnpAEru8_E8vcd5yLYebGSEbRPNcub9dJVuptqmohjosaJe2cgk3HrNLxPKbH4bd09hY8QsgRXrgXOhQNOOGSTCYppZKhRQ8PNQT9Nid6ag2DtUQRg-U2uHgCg2MfmOSJmlpQ3S6SxZVlQdbzdHHx6g4FcFSuALETfaDPQbsZIThweonIAFvKJ-gg7PO7qbvuvF-FfWc-F3Y-rBAz3jMWAdgqTZuYp67CE9qs0wvRrLM"/>
+<div class="absolute inset-0 bg-[#0a1a2f]/30 product-image-tint pointer-events-none"></div>
+</div>
+<div class="aspect-square bg-surface-container-highest overflow-hidden relative">
+<img alt="perfil lateral de la construcción de la capucha de una chaqueta técnica" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACKWB2auo-AZL3tUP6MHxdR_GLjd4FhAHzW5Odx2sH1qT3aiiyERMw9dE4BkpN15SnXnJFDvLtVnnxnne0rivU3HL6chPCpN0DdnmyrHbKNmEbTg1b4jPNd1jOsR0LRDJDnj4KKITEEP3Apm77MD_wKgwbNh53nsAOTb5-YpeYtDPwvyG_wx7PQC1Eqhca2sNeTzvUq5q2qXJi_ey-gF__NsQKzj5d90AFMtbXVSIyDkbQvZ7DJO6GM8ym1A3s1m8J1Z0Maq-d9mS7"/>
+<div class="absolute inset-0 bg-[#0a1a2f]/30 product-image-tint pointer-events-none"></div>
+</div>
+</div>
+</div>
+<!-- Right: Technical Specs & Purchase -->
+<div class="w-full md:w-1/3 bg-surface px-8 md:px-12 py-16 flex flex-col justify-between">
+<div>
+<span class="text-[10px] tracking-[0.2em] font-medium uppercase text-outline mb-4 block">SERIE 01 / ROPA DE EXTERIOR</span>
+<h1 class="text-6xl md:text-7xl font-black tracking-tighter leading-tight mb-6 font-headline uppercase">
+                    MONOLITH<br/>SHELL
+                </h1>
+<p class="text-body-md text-on-surface-variant leading-relaxed max-w-sm mb-12 font-body">
+                    Una declaración definitiva en protección arquitectónica. Construida con una membrana personalizada de tres capas para una resistencia absoluta al agua manteniendo la rigidez estructural.
+                </p>
+<div class="space-y-8 mb-16">
+<div class="flex justify-between items-baseline border-b border-outline/10 pb-4">
+<span class="text-[10px] uppercase tracking-widest font-bold">PRECIO</span>
+<span class="text-2xl font-black tracking-tighter">€840,00</span>
+</div>
+<!-- Color Selector -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-[10px] uppercase tracking-widest font-bold">SELECCIONAR COLOR</span>
+<span class="text-[10px] uppercase tracking-widest text-outline">Azul Medianoche</span>
+</div>
+<div class="flex gap-4">
+<button class="w-8 h-8 rounded-full bg-[#0a1a2f] border-2 border-primary ring-2 ring-offset-2 ring-primary transition-all" title="Azul Medianoche"></button>
+<button class="w-8 h-8 rounded-full bg-[#1a2b1f] border border-outline/20 hover:border-primary transition-all" title="Verde Bosque"></button>
+<button class="w-8 h-8 rounded-full bg-[#000000] border border-outline/20 hover:border-primary transition-all" title="Negro Ónix"></button>
+</div>
+</div>
+<!-- Size Selector -->
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-[10px] uppercase tracking-widest font-bold">SELECCIONAR TALLA</span>
+<span class="text-[10px] uppercase tracking-widest text-outline cursor-pointer hover:text-primary">GUÍA DE TALLAS</span>
+</div>
+<div class="grid grid-cols-4 gap-2">
+<button class="py-4 border border-outline/20 hover:border-primary transition-all text-sm font-medium">XS</button>
+<button class="py-4 border border-primary bg-primary text-on-primary text-sm font-medium">S</button>
+<button class="py-4 border border-outline/20 hover:border-primary transition-all text-sm font-medium">M</button>
+<button class="py-4 border border-outline/20 hover:border-primary transition-all text-sm font-medium">L</button>
+</div>
+</div>
+<!-- Add to Bag -->
+<button class="w-full bg-primary text-on-primary py-6 text-sm font-black tracking-widest uppercase hover:bg-primary-fixed transition-colors duration-100">
+                        AÑADIR AL CARRITO
+                    </button>
+</div>
+</div>
+<!-- Accordions -->
+<div class="divide-y divide-outline/10">
+<div class="py-6 group cursor-pointer">
+<div class="flex justify-between items-center">
+<h3 class="text-[10px] uppercase tracking-widest font-bold">MATERIALES Y ORIGEN</h3>
+<span class="material-symbols-outlined text-sm">add</span>
+</div>
+</div>
+<div class="py-6 group cursor-pointer">
+<div class="flex justify-between items-center">
+<h3 class="text-[10px] uppercase tracking-widest font-bold">ESPECIFICACIONES TÉCNICAS</h3>
+<span class="material-symbols-outlined text-sm">remove</span>
+</div>
+<div class="mt-6 space-y-4 text-xs text-on-surface-variant font-body">
+<p>• Laminado Ripstop de 3 capas con Grafeno</p>
+<p>• Clasificación de impermeabilidad de 20.000 mm</p>
+<p>• Costuras selladas cortadas por láser</p>
+<p>• Mangas articuladas técnicas</p>
+</div>
+</div>
+<div class="py-6 group cursor-pointer">
+<div class="flex justify-between items-center">
+<h3 class="text-[10px] uppercase tracking-widest font-bold">ENVÍOS Y DEVOLUCIONES</h3>
+<span class="material-symbols-outlined text-sm">add</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Product Details / Architectural Stage -->
+<section class="bg-inverse-surface w-full py-32 px-8 flex flex-col items-center">
+<div class="max-w-4xl text-center mb-24">
+<h2 class="text-on-primary-container text-4xl md:text-6xl font-black tracking-tighter uppercase mb-8">CONSTRUIDO PARA EL VACÍO</h2>
+<p class="text-on-primary/60 text-lg font-light leading-loose font-body">
+                La Monolith Shell es el resultado de tres años de pruebas de laboratorio. Está diseñada para resistir las condiciones urbanas y alpinas más duras, utilizando un enfoque sin concesiones en la selección de materiales y técnicas de fabricación.
+            </p>
+</div>
+<div class="w-full max-w-6xl aspect-video overflow-hidden mb-12 relative">
+<img alt="plano general de una persona de pie sobre una estructura monolítica de hormigón con la chaqueta técnica oscura" class="w-full h-full object-cover grayscale opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEzkqK78rgu-t1lc7yMoORwZBJ6M7kNLyg0jtSKB0o8xu0CfyZ0nYJP0Z7UvbP3lGwwLUEPEb1fOXhXyJltgoK8b_PlvYFSScGk12J5ClWq2KNtAb3fp1XUDsEa7FVlS1kd-VKXxgDr804zIyAulapRq7sI8JpL4hrPvP6OLvxOSTO8gJrebXKlRjVk2XpknhQ8AX-_KrY0jI_QyHr2nnw-obBwzJ6KiNqfDWg5R-_5VC36SeWMbuA9jRofYAm46UETMjKULrjLetv"/>
+<div class="absolute inset-0 bg-[#0a1a2f]/10 product-image-tint pointer-events-none"></div>
+</div>
+<div class="grid md:grid-cols-3 w-full max-w-6xl gap-16 mt-16">
+<div class="space-y-4">
+<span class="text-[10px] text-primary-fixed uppercase tracking-widest font-bold">LAMINACIÓN</span>
+<p class="text-on-primary-container/80 text-sm leading-relaxed">Las costuras están unidas internamente mediante laminación por presión a alta temperatura, creando una unidad estructural única resistente a toda entrada de viento.</p>
+</div>
+<div class="space-y-4">
+<span class="text-[10px] text-primary-fixed uppercase tracking-widest font-bold">TRANSPIRABILIDAD</span>
+<p class="text-on-primary-container/80 text-sm leading-relaxed">El sistema de ventilación de doble canal integrado en el canesú trasero proporciona una gestión activa de la humedad sin comprometer la protección.</p>
+</div>
+<div class="space-y-4">
+<span class="text-[10px] text-primary-fixed uppercase tracking-widest font-bold">HARDWARE</span>
+<p class="text-on-primary-container/80 text-sm leading-relaxed">Cremalleras impermeables de grado militar acabadas en negro carbón mate. Todos los tiradores son de polímero moldeado por inyección personalizado.</p>
+</div>
+</div>
+</section>
+<!-- Related Items -->
+<section class="py-24 px-8 bg-surface">
+<div class="flex justify-between items-end mb-12">
+<h2 class="text-2xl font-black tracking-tighter uppercase">ARCHIVO RELACIONADO</h2>
+<a class="text-[10px] uppercase tracking-widest border-b border-black pb-1 font-bold" href="#">VER TODO</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-1">
+<!-- Card 1 -->
+<div class="bg-surface-container p-4 flex flex-col gap-6">
+<div class="aspect-[3/4] overflow-hidden bg-surface-container-high relative">
+<img alt="pantalones técnicos minimalistas en gris carbón oscuro" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBWg4KfnvNRtI-xNytI0Yi9_ge8fjfb-lFrnUgKbFHrlrYGtLLY0aPwSix9K-x7OveuOAHWf7WoWXN8fvSE5vkUyGvpBsjJwDCfhWueQFZxNsZb-YuMulCzBZ_S3OYRkd_wg0q5v-Q5gbJ_KYDADAANa9yM1ybuBvf_ryy7XIWhFZBzVx4iFRTgoGo5Vo9MVITE4Zh6FOq9QTo-4El-22De_2JStE8bHg0S1GveTrd_32Stnm-lRDIxK9Eqd_KnfhxZ34L5AGpNX-P"/>
+<div class="absolute inset-0 bg-[#0a1a2f]/20 product-image-tint pointer-events-none"></div>
+</div>
+<div>
+<h4 class="text-xs font-black uppercase tracking-tight">System Trouser</h4>
+<p class="text-xs text-outline mt-1 uppercase">€320,00</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container p-4 flex flex-col gap-6">
+<div class="aspect-[3/4] overflow-hidden bg-surface-container-high relative">
+<img alt="camiseta de algodón técnico pesado oscuro" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-gy_kXlQFmmiH6bFrNLkXUTav8CUo3q5orNOO79HTi3UtCUTFWfFQS0PWvWqP3qPoFfd3yii5qssHhe88Ciu1dIl5gOi9Z7xIO155ac5IP6gpPihs2uG4j1M61zZohMC8D3cgbawAp_dYmWJCJx_4DXDXrzzFxF231iwHnncBEsyMs7sRe9C280TtjX9nXfQ898T6yXKFSRUIec9sqQBvcPUwLzYqU8G4QZXlKF6kGSx2nRLZOS15iMs4WJ8iux58jqepkCj8_JW5"/>
+<div class="absolute inset-0 bg-[#0a1a2f]/20 product-image-tint pointer-events-none"></div>
+</div>
+<div>
+<h4 class="text-xs font-black uppercase tracking-tight">Linear Tee</h4>
+<p class="text-xs text-outline mt-1 uppercase">€110,00</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container p-4 flex flex-col gap-6">
+<div class="aspect-[3/4] overflow-hidden bg-surface-container-high relative">
+<img alt="mochila técnica oscura" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDMecl-D3u5UtO-gu3NG2n_lOOgB10ZxiSmo43k0qKy1ildq3IeNKzeQFv53WCnrvoUEKWmA85dOG8dLdRXq0MR67eWwbUFQYBIOuMnvv2LQQx93Q0kwyiiV_FSIQpBLM6AjcSWa9lMlZjQ5ILr08YdfUCMtK4y3U1L0Ax_TIv_0cju8B0jR8atcPYB6GiVMTsJY5pgKrPy1FzIIUj-bnX4cSbByy07tGjuqbyo2kJtWM4E0il7IRWCbTd6Rgmcqfik3sQacVDddfmc"/>
+<div class="absolute inset-0 bg-[#0a1a2f]/20 product-image-tint pointer-events-none"></div>
+</div>
+<div>
+<h4 class="text-xs font-black uppercase tracking-tight">Cargo Module 01</h4>
+<p class="text-xs text-outline mt-1 uppercase">€450,00</p>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container p-4 flex flex-col gap-6">
+<div class="aspect-[3/4] overflow-hidden bg-surface-container-high relative">
+<img alt="cinturón táctico oscuro minimalista" class="w-full h-full object-cover grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvA35CHjhZaKWsLjrUZPE_qBmEDhPGPrXb1w19G5ZU0TIP1C60p1EJIIF0zAJKGcHSU0f57QzVKiFtb-JVljN3SuayfHdaw_sz-jpUV-h1XQc8tuxuJghZBgtBs3UXMWPGHy2VQjfCqOCeTbxZiPYcKAPH4okM4HxaaRD2cnGLoExhfICjOg5n_oCUr3esQdxwhcCABQB6N0unuAGDo-HJ-rBEqD1aBt3uuHf2lrYxju2Sf54WRz_7dbniHFgV92tllkiGrlTbd8QS"/>
+<div class="absolute inset-0 bg-[#0a1a2f]/20 product-image-tint pointer-events-none"></div>
+</div>
+<div>
+<h4 class="text-xs font-black uppercase tracking-tight">Belt Anchor</h4>
+<p class="text-xs text-outline mt-1 uppercase">€95,00</p>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer component based on {{DATA:COMPONENTS:COMPONENTS_34}} -->
+<footer class="bg-neutral-100 dark:bg-neutral-900 text-black dark:text-white full-width bottom-0">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-8 py-12 gap-4 max-w-[1920px] mx-auto">
+<div class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400">
+            © 2024 EL CONTAINER. ARCHITECTURAL MONOLITH.
+        </div>
+<div class="flex flex-wrap justify-center gap-6 md:gap-8">
+<a class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors duration-100" href="#">INICIO</a>
+<a class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors duration-100" href="#">CATÁLOGO</a>
+<a class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors duration-100" href="#">CONTACTO</a>
+<a class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors duration-100" href="#">INSTAGRAM</a>
+<a class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors duration-100" href="#">WHATSAPP</a>
+<a class="font-['Inter'] text-[10px] tracking-widest uppercase font-medium text-neutral-500 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors duration-100" href="#">FACEBOOK</a>
+</div>
+</div>
+</footer>
+</body></html>

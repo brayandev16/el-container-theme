@@ -1,0 +1,928 @@
+{%- comment -%}
+  Main Product — Product Detail Page
+  Matches: detalle_producto_footer_actualizado/code.html
+  Sections:
+    1. Split hero: 2/3 Gallery | 1/3 Purchase panel
+    2. "Construido para el Vacío" — dark editorial section
+    3. "Archivo Relacionado" — 4 related products
+{%- endcomment -%}
+
+{%- assign current_variant = product.selected_or_first_available_variant -%}
+{%- assign product_form_id = 'product-form-' | append: section.id -%}
+
+<!-- ===== 1. PRODUCT SPLIT LAYOUT ===== -->
+<section class="ec-product" id="product-{{ section.id }}">
+
+  <!-- LEFT: Gallery -->
+  <div class="ec-product__gallery">
+    <div class="ec-product__gallery-inner">
+      <!-- Main Image -->
+      <div class="ec-product__gallery-main" id="main-image-wrap">
+        {%- if product.featured_image -%}
+          <img
+            id="main-product-image"
+            src="{{ product.featured_image | image_url: width: 1200 }}"
+            alt="{{ product.featured_image.alt | escape | default: product.title }}"
+            class="ec-product__gallery-main-img"
+            loading="eager"
+            fetchpriority="high"
+            width="1200"
+            height="1500"
+          >
+          <div class="ec-product__gallery-tint"></div>
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'ec-product__gallery-main-img' }}
+        {%- endif -%}
+      </div>
+
+      <!-- Thumbnails -->
+      {%- if product.images.size > 1 -%}
+        <div class="ec-product__thumbs">
+          {%- for image in product.images limit: 3 -%}
+            <div
+              class="ec-product__thumb-wrap{% if forloop.first %} is-active{% endif %}"
+              data-thumb="{{ image | image_url: width: 1200 }}"
+            >
+              <img
+                src="{{ image | image_url: width: 600 }}"
+                alt="{{ image.alt | escape | default: product.title }}"
+                class="ec-product__thumb-img"
+                loading="lazy"
+                width="600"
+                height="600"
+              >
+            </div>
+          {%- endfor -%}
+          {%- if product.images.size > 3 -%}
+            <button type="button" class="ec-product__thumb-more">
+              <span class="material-symbols-outlined">add</span>
+            </button>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <!-- RIGHT: Purchase Panel -->
+  <div class="ec-product__panel">
+    <div>
+      <span class="ec-product__series text-label-md">
+        {{ product.type | default: 'Serie 01' }} / {{ section.settings.series_label | default: 'Ropa de Exterior' }}
+      </span>
+      <h1 class="ec-product__title">{{ product.title | upcase }}</h1>
+      <p class="ec-product__desc">{{ product.description | strip_html | truncate: 200 }}</p>
+    </div>
+
+    {%- form 'product', product, id: product_form_id, class: 'ec-product__form' -%}
+      <!-- Price -->
+      <div class="ec-product__price-row monolith-line">
+        <span class="text-label-md">Precio</span>
+        <span class="ec-product__price" id="product-price">
+          {%- if current_variant.compare_at_price > current_variant.price -%}
+            <s class="ec-product__compare-price">{{ current_variant.compare_at_price | money }}</s>
+          {%- endif -%}
+          {{ current_variant.price | money }}
+        </span>
+      </div>
+
+      <!-- Variant Selection (Color / Size) -->
+      {%- for option in product.options_with_values -%}
+        {%- assign option_name = option.name | downcase -%}
+        <div class="ec-product__option-group">
+          <div class="ec-product__option-header">
+            <span class="text-label-md">{{ option.name | upcase }}</span>
+            <span class="ec-product__option-selected text-label-md" id="selected-{{ forloop.index }}">
+              {%- if option_name == 'talla' or option_name == 'size' or option_name == 'tallas' -%}
+                {%- assign _sel_first = option.selected_value | split: ' ' | first -%}
+                {{ option.selected_value | remove_first: _sel_first | strip | upcase }}
+              {%- else -%}
+                {{ option.selected_value }}
+              {%- endif -%}
+            </span>
+          </div>
+
+          {%- if option_name == 'color' or option_name == 'colour' or option_name == 'color' -%}
+            <!-- Color Swatches -->
+            <div class="color-swatches">
+              {%- for value in option.values -%}
+                <button
+                  type="button"
+                  class="color-swatch{% if option.selected_value == value %} is-active{% endif %}"
+                  data-option-position="{{ option.position }}"
+                  data-value="{{ value }}"
+                  title="{{ value }}"
+                  style="background: {{ value | handleize | replace: '-', '' }};"
+                ></button>
+              {%- endfor -%}
+            </div>
+          {%- elsif option_name == 'talla' or option_name == 'size' or option_name == 'tallas' -%}
+            <!-- Two-step size selector: Category → Sizes -->
+            <div class="ec-product__category-tabs" id="category-tabs-{{ option.position }}">
+              <button type="button" class="ec-product__category-tab" data-category="hombre" data-cat-pos="{{ option.position }}">HOMBRE</button>
+              <button type="button" class="ec-product__category-tab" data-category="mujer" data-cat-pos="{{ option.position }}">MUJER</button>
+              <button type="button" class="ec-product__category-tab" data-category="niños" data-cat-pos="{{ option.position }}">NIÑOS</button>
+            </div>
+            <div class="size-grid size-grid--categorized" id="size-grid-cat-{{ option.position }}">
+              {%- for value in option.values -%}
+                {%- assign _fw = value | split: ' ' | first -%}
+                {%- assign _fwd = _fw | downcase -%}
+                {%- if _fwd == 'dama' or _fwd == 'damas' -%}
+                  {%- assign _cat = 'mujer' -%}
+                {%- elsif _fwd == 'hombre' or _fwd == 'hombres' -%}
+                  {%- assign _cat = 'hombre' -%}
+                {%- elsif _fwd == 'niño' or _fwd == 'niños' or _fwd == 'nino' or _fwd == 'ninos' -%}
+                  {%- assign _cat = 'niños' -%}
+                {%- else -%}
+                  {%- assign _cat = 'otro' -%}
+                {%- endif -%}
+                {%- assign _size_label = value | remove_first: _fw | strip | upcase -%}
+                <button
+                  type="button"
+                  class="size-btn{% if option.selected_value == value %} is-active{% endif %}"
+                  data-option-position="{{ option.position }}"
+                  data-value="{{ value }}"
+                  data-size-category="{{ _cat }}"
+                  style="display: none;"
+                >{{ _size_label }}</button>
+              {%- endfor -%}
+            </div>
+          {%- else -%}
+            <!-- Other option buttons -->
+            <div class="size-grid">
+              {%- for value in option.values -%}
+                <button
+                  type="button"
+                  class="size-btn{% if option.selected_value == value %} is-active{% endif %}"
+                  data-option-position="{{ option.position }}"
+                  data-value="{{ value }}"
+                >{{ value }}</button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+
+      <!-- Hidden variant input -->
+      <input type="hidden" name="id" id="variant-id" value="{{ current_variant.id }}">
+
+      <!-- Add to Cart -->
+      <button
+        type="submit"
+        id="atc-btn-{{ section.id }}"
+        class="btn btn-primary ec-product__atc"
+        {% unless current_variant.available %}disabled{% endunless %}
+      >
+        {%- if current_variant.available -%}
+          Añadir al Carrito
+        {%- else -%}
+          Agotado
+        {%- endif -%}
+      </button>
+    {%- endform -%}
+
+    <!-- Accordions -->
+    <div class="accordion ec-product__accordions">
+
+      <div class="accordion__item" id="acc-materials">
+        <button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="acc-materials-body">
+          <span class="accordion__title">Materiales y Origen</span>
+          <span class="accordion__icon material-symbols-outlined" aria-hidden="true">add</span>
+        </button>
+        <div class="accordion__body" id="acc-materials-body">
+          <p>{{ section.settings.materials_text | default: 'Consulta la descripción del producto para información detallada sobre materiales y origen.' }}</p>
+        </div>
+      </div>
+
+      <div class="accordion__item is-open" id="acc-specs">
+        <button type="button" class="accordion__trigger" aria-expanded="true" aria-controls="acc-specs-body">
+          <span class="accordion__title">Especificaciones Técnicas</span>
+          <span class="accordion__icon material-symbols-outlined" aria-hidden="true">remove</span>
+        </button>
+        <div class="accordion__body" id="acc-specs-body">
+          {%- if section.settings.specs_text != blank -%}
+            <p>{{ section.settings.specs_text }}</p>
+          {%- else -%}
+            {%- for tag in product.tags -%}
+              {%- if tag contains 'spec:' -%}
+                <p>• {{ tag | remove: 'spec:' }}</p>
+              {%- endif -%}
+            {%- endfor -%}
+            {%- if product.description != blank -%}
+              <p>{{ product.description | strip_html | truncate: 300 }}</p>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="accordion__item" id="acc-shipping">
+        <button type="button" class="accordion__trigger" aria-expanded="false" aria-controls="acc-shipping-body">
+          <span class="accordion__title">Envíos y Devoluciones</span>
+          <span class="accordion__icon material-symbols-outlined" aria-hidden="true">add</span>
+        </button>
+        <div class="accordion__body" id="acc-shipping-body">
+          <p>{{ section.settings.shipping_text | default: 'Envío gratuito en pedidos mayores a $1,500 MXN. Entrega estimada de 3-5 días hábiles. Consulta nuestra política de devoluciones.' }}</p>
+        </div>
+      </div>
+
+    </div><!-- /.accordion -->
+  </div><!-- /.ec-product__panel -->
+</section>
+
+<!-- ===== 2. CONSTRUIDO PARA EL VACÍO ===== -->
+{%- if section.settings.show_editorial -%}
+<section class="ec-void-built">
+  <div class="ec-void-built__header">
+    <h2 class="ec-void-built__title">{{ section.settings.editorial_heading | default: 'CONSTRUIDO PARA EL VACÍO' }}</h2>
+    <p class="ec-void-built__desc">{{ section.settings.editorial_text | default: 'Un resultado de tres años de pruebas de laboratorio. Diseñada para resistir las condiciones urbanas y alpinas más duras, utilizando un enfoque sin concesiones en la selección de materiales y técnicas de fabricación.' }}</p>
+  </div>
+
+  {%- if section.settings.editorial_image != blank -%}
+    <div class="ec-void-built__image-wrap">
+      <img
+        src="{{ section.settings.editorial_image | image_url: width: 1600 }}"
+        alt="{{ section.settings.editorial_image.alt | escape }}"
+        class="ec-void-built__image"
+        loading="lazy"
+      >
+      <div class="ec-void-built__image-tint"></div>
+    </div>
+  {%- else -%}
+    <div class="ec-void-built__image-wrap ec-void-built__image-placeholder">
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'ec-void-built__placeholder-svg' }}
+    </div>
+  {%- endif -%}
+
+  <div class="ec-void-built__specs page-width">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'spec' -%}
+        <div class="ec-void-built__spec" {{ block.shopify_attributes }}>
+          <span class="ec-void-built__spec-label text-label-md">{{ block.settings.label }}</span>
+          <p class="ec-void-built__spec-text">{{ block.settings.text }}</p>
+        </div>
+      {%- endif -%}
+    {%- else -%}
+      <div class="ec-void-built__spec">
+        <span class="ec-void-built__spec-label text-label-md">Laminación</span>
+        <p class="ec-void-built__spec-text">Costuras unidas internamente mediante laminación por presión a alta temperatura, creando una unidad estructural única resistente a toda entrada de viento.</p>
+      </div>
+      <div class="ec-void-built__spec">
+        <span class="ec-void-built__spec-label text-label-md">Transpirabilidad</span>
+        <p class="ec-void-built__spec-text">Sistema de ventilación de doble canal integrado en el canesú trasero para una gestión activa de la humedad sin comprometer la protección.</p>
+      </div>
+      <div class="ec-void-built__spec">
+        <span class="ec-void-built__spec-label text-label-md">Hardware</span>
+        <p class="ec-void-built__spec-text">Cremalleras impermeables de grado militar acabadas en negro carbón mate. Tiradores de polímero moldeado por inyección personalizado.</p>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+<!-- ===== 3. ARCHIVO RELACIONADO ===== -->
+{%- if section.settings.show_related -%}
+  {%- assign related_products = product.collections.first.products | where: 'id', product.id | first -%}
+  <section class="ec-related page-width">
+    <div class="ec-related__header">
+      <h2 class="ec-related__title">Archivo Relacionado</h2>
+      <a href="{{ product.collections.first.url | default: routes.all_products_collection_url }}" class="btn-link">Ver Todo</a>
+    </div>
+
+    <div class="ec-related__grid">
+      {%- for rel in product.collections.first.products limit: 4 -%}
+        {%- unless rel.id == product.id -%}
+          <a href="{{ rel.url }}" class="ec-related__card">
+            <div class="ec-related__img-wrap">
+              {%- if rel.featured_image -%}
+                <img
+                  src="{{ rel.featured_image | image_url: width: 400 }}"
+                  alt="{{ rel.featured_image.alt | escape | default: rel.title }}"
+                  class="ec-related__img"
+                  loading="lazy"
+                >
+              {%- else -%}
+                {{ 'product-2' | placeholder_svg_tag: 'ec-related__img' }}
+              {%- endif -%}
+              <div class="ec-related__tint"></div>
+            </div>
+            <div class="ec-related__info">
+              <h4 class="ec-related__name">{{ rel.title | upcase }}</h4>
+              <p class="ec-related__price text-label-md">{{ rel.price | money }}</p>
+            </div>
+          </a>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+/* ========================================
+   PRODUCT SPLIT LAYOUT
+   ======================================== */
+.ec-product {
+  display: flex;
+  min-height: 100svh;
+  background: var(--surface);
+}
+
+@media (max-width: 768px) {
+  .ec-product { flex-direction: column; }
+}
+
+/* Gallery */
+.ec-product__gallery {
+  flex: 0 0 66.666%;
+  background: var(--surface-container);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 768px) { .ec-product__gallery { flex: none; } }
+
+.ec-product__gallery-inner {
+  padding: 2rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+@media (max-width: 768px) {
+  .ec-product__gallery-inner { padding: 1.5rem; gap: 1rem; }
+}
+
+.ec-product__gallery-main {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(119, 119, 119, 0.1);
+  background: var(--surface-container-low);
+}
+
+.ec-product__gallery-main,
+.ec-product__gallery-main::after {
+  aspect-ratio: 4/5;
+}
+
+.ec-product__gallery-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.15) brightness(0.9);
+}
+
+.ec-product__gallery-tint {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,26,47,0.2);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.ec-product__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.ec-product__thumb-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+  cursor: pointer;
+  border: 1px solid rgba(119, 119, 119, 0.1);
+  background: var(--surface-container-high);
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.ec-product__thumb-wrap:hover { opacity: 1; }
+
+.ec-product__thumb-wrap.is-active {
+  opacity: 1;
+  outline: 1px solid var(--primary);
+}
+
+.ec-product__thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.2);
+  transition: transform 0.4s ease;
+}
+
+.ec-product__thumb-wrap:hover .ec-product__thumb-img {
+  transform: scale(1.05);
+}
+
+.ec-product__thumb-more {
+  aspect-ratio: 1/1;
+  border: 1px solid rgba(119, 119, 119, 0.1);
+  background: var(--surface-container-high);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 0.3s ease;
+}
+
+.ec-product__thumb-more:hover { opacity: 1; }
+
+/* Panel */
+.ec-product__panel {
+  flex: 0 0 33.333%;
+  padding: 3rem 2.5rem;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  overflow-y: auto;
+}
+
+@media (max-width: 768px) {
+  .ec-product__panel { flex: none; padding: 2rem 1.25rem; }
+}
+
+.ec-product__series {
+  display: block;
+  color: var(--outline);
+  margin-bottom: 1rem;
+}
+
+.ec-product__title {
+  font-family: var(--font-headline);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.ec-product__desc {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  line-height: 1.8;
+  max-width: 28rem;
+  margin-bottom: 0;
+}
+
+.ec-product__form { display: flex; flex-direction: column; gap: 2rem; }
+
+.ec-product__price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 1rem;
+}
+
+.ec-product__price {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.ec-product__compare-price {
+  opacity: 0.4;
+  font-size: 1rem;
+  margin-right: 0.5rem;
+}
+
+.ec-product__option-group { display: flex; flex-direction: column; gap: 1rem; }
+
+.ec-product__option-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.ec-product__option-selected { color: var(--outline); }
+
+/* Category Tabs — Two-step size selector */
+.ec-product__category-tabs {
+  display: flex;
+  border: 1px solid var(--outline-variant, rgba(119,119,119,0.2));
+}
+
+.ec-product__category-tab {
+  flex: 1;
+  padding: 0.875rem 1rem;
+  font-family: var(--font-headline);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--outline-variant, rgba(119,119,119,0.2));
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease;
+  color: var(--on-surface-variant, #666);
+}
+
+.ec-product__category-tab:last-child { border-right: none; }
+
+.ec-product__category-tab:hover {
+  background: var(--surface-container, rgba(0,0,0,0.04));
+}
+
+.ec-product__category-tab.is-active {
+  background: var(--inverse-surface, #1a1a1a);
+  color: var(--inverse-on-surface, #fff);
+}
+
+.size-grid--categorized { min-height: 2.5rem; }
+
+.ec-product__atc {
+  width: 100%;
+  padding: 1.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+}
+
+.ec-product__accordions { margin-top: 1rem; }
+
+/* ========================================
+   VOID BUILT SECTION
+   ======================================== */
+.ec-void-built {
+  background: var(--inverse-surface);
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ec-void-built__header {
+  max-width: 56rem;
+  text-align: center;
+  padding: 5rem 2rem 4rem;
+}
+
+.ec-void-built__title {
+  font-family: var(--font-headline);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--on-primary-container);
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.ec-void-built__desc {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.8;
+}
+
+.ec-void-built__image-wrap {
+  width: 100%;
+  max-width: 75rem;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 3rem;
+}
+
+.ec-void-built__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  opacity: 0.8;
+}
+
+.ec-void-built__image-tint {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,26,47,0.1);
+  mix-blend-mode: multiply;
+}
+
+.ec-void-built__image-placeholder {
+  background: var(--primary-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ec-void-built__placeholder-svg { max-width: 200px; opacity: 0.2; }
+
+.ec-void-built__specs {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 3rem;
+  padding-bottom: 5rem;
+  padding-top: 2rem;
+}
+
+@media (min-width: 768px) {
+  .ec-void-built__specs { grid-template-columns: repeat(3, 1fr); }
+}
+
+.ec-void-built__spec-label {
+  display: block;
+  color: var(--primary-fixed);
+  margin-bottom: 1rem;
+}
+
+.ec-void-built__spec-text {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.8;
+}
+
+/* ========================================
+   RELATED PRODUCTS
+   ======================================== */
+.ec-related {
+  padding-top: 4rem;
+  padding-bottom: 5rem;
+}
+
+.ec-related__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 2rem;
+}
+
+.ec-related__title {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.ec-related__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.25rem;
+}
+
+@media (min-width: 768px) {
+  .ec-related__grid { grid-template-columns: repeat(4, 1fr); }
+}
+
+.ec-related__card {
+  background: var(--surface-container);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ec-related__img-wrap {
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--surface-container-high);
+  position: relative;
+}
+
+.ec-related__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.ec-related__tint {
+  position: absolute;
+  inset: 0;
+  background: rgba(10,26,47,0.2);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.ec-related__name {
+  font-family: var(--font-headline);
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.ec-related__price { color: var(--outline); margin-top: 0.25rem; }
+{% endstylesheet %}
+
+<script>
+(function() {
+  // Thumbnail gallery switcher
+  document.querySelectorAll('.ec-product__thumb-wrap[data-thumb]').forEach(function(thumb) {
+    thumb.addEventListener('click', function() {
+      var mainImg = document.getElementById('main-product-image');
+      if (mainImg) mainImg.src = thumb.getAttribute('data-thumb');
+      document.querySelectorAll('.ec-product__thumb-wrap').forEach(function(t) {
+        t.classList.remove('is-active');
+      });
+      thumb.classList.add('is-active');
+    });
+  });
+
+  // Variant selection
+  var form = document.getElementById('{{ product_form_id }}');
+  if (!form) return;
+
+  var variantInput = form.querySelector('#variant-id');
+  var priceEl = document.getElementById('product-price');
+  var atcBtn = document.getElementById('atc-btn-{{ section.id }}');
+  var variants = {{ product.variants | json }};
+
+  function getSelectedOptions() {
+    var opts = {};
+    form.querySelectorAll('[data-option-position]').forEach(function(btn) {
+      if (btn.classList.contains('is-active')) {
+        opts[btn.getAttribute('data-option-position')] = btn.getAttribute('data-value');
+      }
+    });
+    return opts;
+  }
+
+  function findVariant(opts) {
+    return variants.find(function(v) {
+      return (
+        (v.option1 == null || v.option1 == opts['1']) &&
+        (v.option2 == null || v.option2 == opts['2']) &&
+        (v.option3 == null || v.option3 == opts['3'])
+      );
+    });
+  }
+
+  function updateSelected(btn) {
+    var pos = btn.getAttribute('data-option-position');
+    form.querySelectorAll('[data-option-position="' + pos + '"]').forEach(function(b) {
+      b.classList.remove('is-active');
+    });
+    btn.classList.add('is-active');
+
+    var selectedEl = document.getElementById('selected-' + pos);
+    if (selectedEl) {
+      if (btn.hasAttribute('data-size-category')) {
+        selectedEl.textContent = btn.textContent.trim();
+      } else {
+        selectedEl.textContent = btn.getAttribute('data-value');
+      }
+    }
+
+    var variant = findVariant(getSelectedOptions());
+    if (variant) {
+      variantInput.value = variant.id;
+      if (priceEl) {
+        var price = (variant.price / 100).toLocaleString('es-MX', { style: 'currency', currency: 'MXN' });
+        priceEl.textContent = price;
+      }
+      if (atcBtn) {
+        atcBtn.disabled = !variant.available;
+        atcBtn.textContent = variant.available ? 'Añadir al Carrito' : 'Agotado';
+      }
+    }
+  }
+
+  form.querySelectorAll('[data-option-position]').forEach(function(btn) {
+    btn.addEventListener('click', function() { updateSelected(btn); });
+  });
+
+  // Category tab logic for two-step size selector
+  form.querySelectorAll('.ec-product__category-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+      var pos = tab.getAttribute('data-cat-pos');
+      tab.closest('.ec-product__category-tabs').querySelectorAll('.ec-product__category-tab').forEach(function(t) {
+        t.classList.remove('is-active');
+      });
+      tab.classList.add('is-active');
+
+      var category = tab.getAttribute('data-category');
+      var grid = document.getElementById('size-grid-cat-' + pos);
+      if (!grid) return;
+
+      grid.querySelectorAll('.size-btn').forEach(function(btn) {
+        if (btn.getAttribute('data-size-category') === category) {
+          btn.style.display = '';
+        } else {
+          btn.style.display = 'none';
+          btn.classList.remove('is-active');
+        }
+      });
+
+      // Auto-select first visible size if none is active in this category
+      var visible = grid.querySelectorAll('.size-btn[data-size-category="' + category + '"]');
+      var hasActive = Array.from(visible).some(function(b) { return b.classList.contains('is-active'); });
+      if (!hasActive && visible.length > 0) {
+        updateSelected(visible[0]);
+      }
+    });
+  });
+
+  // Auto-detect category on page load from the selected variant
+  (function() {
+    form.querySelectorAll('.size-grid--categorized').forEach(function(grid) {
+      var activeBtn = grid.querySelector('.size-btn.is-active');
+      if (activeBtn) {
+        var cat = activeBtn.getAttribute('data-size-category');
+        var pos = activeBtn.getAttribute('data-option-position');
+        var tabContainer = document.getElementById('category-tabs-' + pos);
+        if (tabContainer) {
+          var matchTab = tabContainer.querySelector('[data-category="' + cat + '"]');
+          if (matchTab) matchTab.click();
+        }
+      }
+    });
+  })();
+
+  // Accordion
+  document.querySelectorAll('.accordion__trigger').forEach(function(trigger) {
+    trigger.addEventListener('click', function() {
+      var item = trigger.closest('.accordion__item');
+      var isOpen = item.classList.contains('is-open');
+      item.classList.toggle('is-open', !isOpen);
+      trigger.setAttribute('aria-expanded', !isOpen);
+      var icon = trigger.querySelector('.accordion__icon');
+      if (icon) icon.textContent = isOpen ? 'add' : 'remove';
+    });
+  });
+})();
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main_product.name",
+  "tag": "div",
+  "class": "ec-product-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "series_label",
+      "label": "Etiqueta de serie",
+      "default": "Ropa de Exterior"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_editorial",
+      "default": true,
+      "label": "Mostrar sección editorial"
+    },
+    {
+      "type": "text",
+      "id": "editorial_heading",
+      "label": "Titular editorial",
+      "default": "CONSTRUIDO PARA EL VACÍO"
+    },
+    {
+      "type": "textarea",
+      "id": "editorial_text",
+      "label": "Texto editorial"
+    },
+    {
+      "type": "image_picker",
+      "id": "editorial_image",
+      "label": "Imagen editorial"
+    },
+    {
+      "type": "textarea",
+      "id": "materials_text",
+      "label": "Texto de materiales"
+    },
+    {
+      "type": "textarea",
+      "id": "specs_text",
+      "label": "Texto de especificaciones"
+    },
+    {
+      "type": "textarea",
+      "id": "shipping_text",
+      "label": "Texto de envío",
+      "default": "Envío gratuito en pedidos mayores a $1,500 MXN. Entrega estimada de 3-5 días hábiles."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related",
+      "default": true,
+      "label": "Mostrar productos relacionados"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Especificación técnica",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Etiqueta",
+          "default": "Especificación"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Descripción"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

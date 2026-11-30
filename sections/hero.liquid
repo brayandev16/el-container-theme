@@ -1,0 +1,640 @@
+{%- comment -%}
+  Hero section — "The Architectural Monolith" Home Page
+  Matches: inicio_footer_actualizado/code.html
+  Sections:
+    1. Full-height hero with image + massive headlines
+    2. "Novedades" — asymmetric 2-col product grid
+    3. "El Principio del Monolito" — dark manifesto section
+    4. "Mantente Sincronizado" — newsletter signup
+{%- endcomment -%}
+
+<!-- ===== 1. HERO ===== -->
+<section class="ec-hero" id="hero-{{ section.id }}">
+  {%- if section.settings.image != blank -%}
+    <img
+      src="{{ section.settings.image | image_url: width: 2000 }}"
+      alt="{{ section.settings.image.alt | escape | default: section.settings.heading }}"
+      class="ec-hero__bg"
+      loading="eager"
+      fetchpriority="high"
+    >
+  {%- else -%}
+    <img
+      src="{{ 'ec-hero-bg.jpg' | asset_url }}"
+      alt="El Container — Estructura en Movimiento"
+      class="ec-hero__bg"
+      loading="eager"
+      fetchpriority="high"
+    >
+  {%- endif -%}
+
+  <div class="ec-hero__content page-width">
+    <h1 class="ec-hero__heading">
+      {{ section.settings.heading | default: 'ESTRUCTURA<br>EN MOVIMIENTO' }}
+    </h1>
+    <div class="ec-hero__footer">
+      <p class="ec-hero__subtext">
+        {{ section.settings.subtext | default: 'Equipamiento de alto rendimiento diseñado para los límites arquitectónicos de la forma humana. Brutalismo de lujo en cada puntada.' }}
+      </p>
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_url | default: routes.all_products_collection_url }}" class="btn btn-secondary ec-hero__cta">
+          {{ section.settings.cta_label }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<!-- ===== 2. NOVEDADES — Asymmetric Product Grid ===== -->
+{%- assign featured_collection = collections[section.settings.collection] -%}
+{%- if featured_collection != blank -%}
+<section class="ec-novedades page-width">
+  <div class="ec-novedades__header">
+    <h2 class="ec-novedades__title">{{ section.settings.collection_title | default: 'Novedades' }}</h2>
+    <span class="ec-novedades__tag">{{ section.settings.collection_tag | default: 'Drop 001 / Serie Arquitectónica' }}</span>
+  </div>
+
+  <div class="ec-novedades__grid">
+    {%- for product in featured_collection.products limit: 4 -%}
+      {%- assign offset_class = '' -%}
+      {%- if forloop.index == 2 or forloop.index == 4 -%}
+        {%- assign offset_class = 'ec-novedades__card--offset' -%}
+      {%- endif -%}
+      <div class="product-card {{ offset_class }}">
+        <div class="product-card__image-wrap">
+          <div class="aspect-4-5">
+            {%- if product.featured_image -%}
+              <img
+                src="{{ product.featured_image | image_url: width: 800 }}"
+                alt="{{ product.featured_image.alt | escape | default: product.title }}"
+                class="product-card__img"
+                loading="lazy"
+                width="800"
+                height="1000"
+              >
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'product-card__img product-card__placeholder' }}
+            {%- endif -%}
+          </div>
+
+          <div class="product-card__overlay">
+            <a href="{{ product.url }}" class="btn btn-primary">Ver Detalles</a>
+          </div>
+
+          {%- if product.tags contains 'nuevo' or product.tags contains 'new' -%}
+            <div class="product-card__tag">
+              <span>Nuevo</span>
+            </div>
+          {%- else -%}
+            <div class="product-card__tag">
+              <span>{{ product.type }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="product-card__info">
+          <div>
+            <h3 class="product-card__name">{{ product.title | upcase | truncate: 40, '' }}</h3>
+            <p class="product-card__meta">{{ product.vendor }} / {{ product.type }}</p>
+          </div>
+          <div class="product-card__aside">
+            <p class="product-card__price">{{ product.price | money }}</p>
+            <button
+              class="product-card__atc"
+              data-product-id="{{ product.variants.first.id }}"
+              data-atc-btn
+            >Añadir al carrito</button>
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+<!-- ===== 3. EL PRINCIPIO DEL MONOLITO ===== -->
+<section class="ec-manifesto">
+  <div class="ec-manifesto__inner page-width">
+    <div class="ec-manifesto__text">
+      <span class="ec-manifesto__eyebrow text-label-md">{{ section.settings.manifesto_eyebrow | default: 'La Fundación' }}</span>
+      <h2 class="ec-manifesto__heading">
+        {{ section.settings.manifesto_heading | default: 'EL<br>PRINCIPIO DEL<br>MONOLITO' }}
+      </h2>
+      <div class="ec-manifesto__body">
+        {%- if section.settings.manifesto_text != blank -%}
+          {{ section.settings.manifesto_text }}
+        {%- else -%}
+          <p>Creemos que el rendimiento es una necesidad estructural. Cada prenda producida por EL CONTAINER sigue la ley del monolito: enfoque de estado único, durabilidad inquebrantable y pureza arquitectónica.</p>
+          <p>Sin elementos decorativos. Sin peso innecesario. Solo el marco esencial requerido para el máximo rendimiento humano.</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.manifesto_cta != blank -%}
+        <a href="{{ section.settings.manifesto_url | default: '#' }}" class="btn-link">
+          {{ section.settings.manifesto_cta }}
+        </a>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.manifesto_image != blank -%}
+      <div class="ec-manifesto__image-wrap">
+        <img
+          src="{{ section.settings.manifesto_image | image_url: width: 900 }}"
+          alt="{{ section.settings.manifesto_image.alt | escape }}"
+          class="ec-manifesto__image"
+          loading="lazy"
+        >
+      </div>
+    {%- else -%}
+      <div class="ec-manifesto__image-wrap">
+        <img
+          src="{{ 'ec-manifesto-bg.jpg' | asset_url }}"
+          alt="El Principio del Monolito"
+          class="ec-manifesto__image"
+          loading="lazy"
+        >
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<!-- ===== 4. NEWSLETTER ===== -->
+<section class="ec-newsletter">
+  <div class="ec-newsletter__inner">
+    <h2 class="ec-newsletter__title">{{ section.settings.newsletter_title | default: 'Mantente Sincronizado' }}</h2>
+    {%- form 'customer', id: 'hero-newsletter-form', class: 'ec-newsletter__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="ec-newsletter__row">
+        <input
+          type="email"
+          name="contact[email]"
+          id="newsletter-email"
+          class="ec-newsletter__input"
+          placeholder="INGRESAR DIRECCIÓN DE COMUNICADO"
+          autocomplete="email"
+          required
+          aria-label="Correo electrónico"
+        >
+        <button type="submit" class="ec-newsletter__arrow" aria-label="Suscribirse">
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </div>
+      {%- if form.posted_successfully? -%}
+        <p class="ec-newsletter__success">¡Gracias por suscribirte!</p>
+      {%- endif -%}
+    {%- endform -%}
+    <p class="ec-newsletter__note text-label-md">{{ section.settings.newsletter_note | default: 'Solo actualizaciones arquitectónicas. Frecuencia semanal.' }}</p>
+  </div>
+</section>
+
+{% stylesheet %}
+/* ========================================
+   HERO
+   ======================================== */
+.ec-hero {
+  position: relative;
+  min-height: 100svh;
+  background: var(--primary);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.ec-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: luminosity;
+  opacity: 0.8;
+}
+
+.ec-hero__content {
+  position: relative;
+  z-index: 1;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+  width: 100%;
+}
+
+.ec-hero__heading {
+  font-family: var(--font-headline);
+  font-size: clamp(5rem, 14vw, 14rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  color: var(--on-primary-container);
+  max-width: 900px;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+}
+
+.ec-hero__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .ec-hero__footer {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.ec-hero__subtext {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  color: rgba(255,255,255,0.7);
+  max-width: 28rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.8;
+}
+
+.ec-hero__cta {
+  flex-shrink: 0;
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: 1.25rem 3rem;
+}
+
+.ec-hero__cta:hover {
+  background: var(--primary-fixed);
+}
+
+/* ========================================
+   NOVEDADES
+   ======================================== */
+.ec-novedades {
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
+
+.ec-novedades__header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 4rem;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .ec-novedades__header { flex-direction: row; }
+}
+
+.ec-novedades__title {
+  font-family: var(--font-headline);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.ec-novedades__tag {
+  font-family: var(--font-label);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--outline);
+  border-left: 2px solid var(--primary);
+  padding-left: 1rem;
+}
+
+.ec-novedades__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem 3rem;
+}
+
+@media (min-width: 768px) {
+  .ec-novedades__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 3rem;
+    row-gap: 6rem;
+  }
+  .ec-novedades__card--offset {
+    margin-top: 8rem;
+  }
+}
+
+.product-card__aside {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+/* ========================================
+   MANIFESTO
+   ======================================== */
+.ec-manifesto {
+  background: var(--inverse-surface);
+  padding: 7rem 0;
+}
+
+.ec-manifesto__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .ec-manifesto__inner { grid-template-columns: 1fr 1fr; }
+}
+
+.ec-manifesto__eyebrow {
+  color: var(--on-primary-fixed-variant);
+  display: block;
+  margin-bottom: 2rem;
+}
+
+.ec-manifesto__heading {
+  font-family: var(--font-headline);
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: var(--on-primary);
+  text-transform: uppercase;
+  line-height: 0.95;
+  margin-bottom: 3rem;
+}
+
+.ec-manifesto__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 28rem;
+  margin-bottom: 2rem;
+}
+
+.ec-manifesto__body p {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--on-primary-fixed-variant);
+  line-height: 1.8;
+}
+
+.ec-manifesto .btn-link {
+  color: var(--on-primary);
+  border-bottom-color: var(--on-primary);
+  padding-top: 2rem;
+  display: inline-block;
+  font-size: 0.625rem;
+  letter-spacing: 0.3em;
+}
+
+.ec-manifesto__image-wrap {
+  background: var(--surface-container-low);
+  aspect-ratio: 1/1;
+  overflow: hidden;
+}
+
+.ec-manifesto__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  opacity: 0.5;
+}
+
+.ec-manifesto__placeholder {
+  width: 100%;
+  height: 100%;
+}
+
+/* ========================================
+   NEWSLETTER
+   ======================================== */
+.ec-newsletter {
+  background: var(--surface-container-lowest);
+  padding: 5rem 2rem;
+}
+
+.ec-newsletter__inner {
+  max-width: 36rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ec-newsletter__title {
+  font-family: var(--font-headline);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+.ec-newsletter__form {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.ec-newsletter__row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--primary);
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.ec-newsletter__input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 1rem 0;
+  font-family: var(--font-label);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--on-surface);
+  outline: none;
+}
+
+.ec-newsletter__input::placeholder {
+  color: rgba(119,119,119,0.4);
+}
+
+.ec-newsletter__arrow {
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+}
+
+.ec-newsletter__note {
+  color: var(--outline);
+  font-size: 0.5625rem;
+}
+
+.ec-newsletter__success {
+  font-family: var(--font-label);
+  font-size: 0.625rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function() {
+  // ATC buttons on home page
+  document.querySelectorAll('[data-atc-btn]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id = btn.getAttribute('data-product-id');
+      if (!id) return;
+      btn.textContent = 'Añadiendo...';
+      btn.disabled = true;
+      fetch('/cart/add.js', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: id, quantity: 1 })
+      })
+      .then(function(r) { return r.json(); })
+      .then(function() {
+        btn.textContent = '¡Añadido!';
+        setTimeout(function() {
+          btn.textContent = 'Añadir al carrito';
+          btn.disabled = false;
+        }, 1500);
+      })
+      .catch(function() {
+        btn.textContent = 'Error';
+        btn.disabled = false;
+      });
+    });
+  });
+})();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.hero.name",
+  "tag": "div",
+  "class": "ec-home-sections",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Imagen de fondo"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Titular principal",
+      "default": "ESTRUCTURA<br>EN MOVIMIENTO"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Texto secundario",
+      "default": "Equipamiento de alto rendimiento diseñado para los límites arquitectónicos de la forma humana."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Texto del botón CTA",
+      "default": "EXPLORA EL MONOLITO"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "URL del botón CTA"
+    },
+    {
+      "type": "header",
+      "content": "Novedades"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Colección a mostrar"
+    },
+    {
+      "type": "text",
+      "id": "collection_title",
+      "label": "Título de sección",
+      "default": "Novedades"
+    },
+    {
+      "type": "text",
+      "id": "collection_tag",
+      "label": "Etiqueta lateral",
+      "default": "Drop 001 / Serie Arquitectónica"
+    },
+    {
+      "type": "header",
+      "content": "El Principio del Monolito"
+    },
+    {
+      "type": "text",
+      "id": "manifesto_eyebrow",
+      "label": "Etiqueta superior",
+      "default": "La Fundación"
+    },
+    {
+      "type": "textarea",
+      "id": "manifesto_heading",
+      "label": "Titular",
+      "default": "EL PRINCIPIO DEL MONOLITO"
+    },
+    {
+      "type": "richtext",
+      "id": "manifesto_text",
+      "label": "Texto del manifiesto"
+    },
+    {
+      "type": "text",
+      "id": "manifesto_cta",
+      "label": "Texto enlace",
+      "default": "Leer el Manifiesto"
+    },
+    {
+      "type": "url",
+      "id": "manifesto_url",
+      "label": "URL enlace manifiesto"
+    },
+    {
+      "type": "image_picker",
+      "id": "manifesto_image",
+      "label": "Imagen del manifiesto"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_title",
+      "label": "Título newsletter",
+      "default": "Mantente Sincronizado"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_note",
+      "label": "Nota del newsletter",
+      "default": "Solo actualizaciones arquitectónicas. Frecuencia semanal."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.hero.name"
+    }
+  ]
+}
+{% endschema %}

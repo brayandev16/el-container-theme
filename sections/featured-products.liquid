@@ -1,0 +1,53 @@
+{%- comment -%}
+  Featured Products — Reusable product grid section
+{%- endcomment -%}
+{%- assign coll = collections[section.settings.collection] -%}
+{%- if coll != blank and section.settings.show_section -%}
+<section class="ec-novedades page-width">
+  <div class="ec-novedades__header">
+    <h2 class="ec-novedades__title">{{ section.settings.title | default: coll.title }}</h2>
+    {%- if section.settings.tag != blank -%}
+      <span class="ec-novedades__tag">{{ section.settings.tag }}</span>
+    {%- endif -%}
+  </div>
+  <div class="ec-novedades__grid">
+    {%- for product in coll.products limit: section.settings.limit -%}
+      <div class="product-card">
+        <a href="{{ product.url }}" class="product-card__image-wrap">
+          <div class="aspect-4-5">
+            {%- if product.featured_image -%}
+              <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | escape | default: product.title }}" class="product-card__img" loading="lazy">
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'product-card__img' }}
+            {%- endif -%}
+          </div>
+        </a>
+        <div class="product-card__info">
+          <div>
+            <h3 class="product-card__name">{{ product.title | upcase }}</h3>
+            <p class="product-card__meta">{{ product.type }}</p>
+          </div>
+          <div class="product-card__aside">
+            <p class="product-card__price">{{ product.price | money }}</p>
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.featured_products.name",
+  "tag": "div",
+  "settings": [
+    { "type": "checkbox", "id": "show_section", "default": true, "label": "Mostrar sección" },
+    { "type": "collection", "id": "collection", "label": "Colección" },
+    { "type": "text", "id": "title", "label": "Título" },
+    { "type": "text", "id": "tag", "label": "Etiqueta lateral" },
+    { "type": "range", "id": "limit", "min": 2, "max": 8, "step": 2, "default": 4, "label": "Número de productos" }
+  ],
+  "presets": [{ "name": "t:sections.featured_products.name" }]
+}
+{% endschema %}

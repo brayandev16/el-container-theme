@@ -1,0 +1,449 @@
+{%- comment -%}
+  Main Cart — Cart page
+  Matches: carrito_el_container_espa_ol/code.html
+  Layout:
+    - Editorial header: "TU CARRITO" + "ARCHITECTURAL SELECTION / N ITEMS"
+    - 8-col product list | 4-col order summary sidebar
+{%- endcomment -%}
+
+<div class="ec-cart" id="cart-section-{{ section.id }}">
+
+  <!-- Editorial Header -->
+  <div class="ec-cart__header page-width">
+    <h1 class="ec-cart__title">TU CARRITO</h1>
+    <p class="ec-cart__subtitle text-label-lg">
+      ARCHITECTURAL SELECTION / {{ cart.item_count }}
+      {%- if cart.item_count == 1 -%} ARTÍCULO{%- else -%} ARTÍCULOS{%- endif -%}
+    </p>
+  </div>
+
+  {%- if cart.item_count > 0 -%}
+    {%- form 'cart', cart, id: 'cart-form', class: 'ec-cart__form page-width' -%}
+      <div class="ec-cart__layout">
+
+        <!-- Product List -->
+        <div class="ec-cart__list">
+          {%- for item in cart.items -%}
+            <div class="ec-cart__item monolith-line" id="cart-item-{{ item.key | replace: '/', '-' }}">
+
+              <!-- Thumbnail -->
+              <a href="{{ item.url }}" class="ec-cart__item-img-wrap" tabindex="-1" aria-hidden="true">
+                {%- if item.image -%}
+                  <img
+                    src="{{ item.image | image_url: width: 400 }}"
+                    alt="{{ item.image.alt | escape | default: item.product.title }}"
+                    class="ec-cart__item-img"
+                    loading="lazy"
+                    width="400"
+                    height="400"
+                  >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'ec-cart__item-img' }}
+                {%- endif -%}
+              </a>
+
+              <!-- Details -->
+              <div class="ec-cart__item-details">
+                <div class="ec-cart__item-top">
+                  <div>
+                    <h3 class="ec-cart__item-name">{{ item.product.title | upcase }}</h3>
+                    <p class="ec-cart__item-meta text-label-md">
+                      {%- unless item.product.has_only_default_variant -%}
+                        {%- for opt in item.options_with_values -%}
+                          {{ opt.value }}{% unless forloop.last %} / {% endunless %}
+                        {%- endfor -%}
+                      {%- endunless -%}
+                    </p>
+                  </div>
+                  <!-- Remove -->
+                  <button type="button"
+                    class="ec-cart__remove js-ajax-cart-btn"
+                    data-line="{{ forloop.index }}"
+                    data-qty="0"
+                    aria-label="Eliminar {{ item.product.title }}"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                  </button>
+                </div>
+
+                <!-- Qty + Price -->
+                <div class="ec-cart__item-bottom">
+                  <div class="qty-ctrl">
+                    <button type="button"
+                      class="qty-btn js-ajax-cart-btn"
+                      data-line="{{ forloop.index }}"
+                      data-qty="{{ item.quantity | minus: 1 }}"
+                      aria-label="Reducir cantidad"
+                    >－</button>
+                    <span class="qty-value" id="qty-val-{{ forloop.index }}">{{ item.quantity | prepend: '0' | slice: -2, 2 }}</span>
+                    <button type="button"
+                      class="qty-btn js-ajax-cart-btn"
+                      data-line="{{ forloop.index }}"
+                      data-qty="{{ item.quantity | plus: 1 }}"
+                      aria-label="Aumentar cantidad"
+                    >＋</button>
+                  </div>
+                  <span class="ec-cart__item-price" id="price-val-{{ forloop.index }}">{{ item.line_price | money }}</span>
+                </div>
+              </div>
+
+            </div>
+          {%- endfor -%}
+        </div><!-- /.ec-cart__list -->
+
+        <!-- Order Summary -->
+        <div class="ec-cart__summary">
+          <div class="ec-cart__summary-inner">
+            <h2 class="ec-cart__summary-title text-label-lg">Resumen del Pedido</h2>
+
+            <div class="ec-cart__summary-lines">
+              <div class="ec-cart__summary-row">
+                <span class="text-label-md" style="color:var(--outline)">Subtotal</span>
+                <span id="cart-subtotal">{{ cart.total_price | money }}</span>
+              </div>
+              <div class="ec-cart__summary-row">
+                <span class="text-label-md" style="color:var(--outline)">Envío Estimado</span>
+                <span>{{ section.settings.shipping_note | default: 'Calculado al pagar' }}</span>
+              </div>
+              <div class="ec-cart__summary-row">
+                <span class="text-label-md" style="color:var(--outline)">Impuestos</span>
+                <span>Incluidos</span>
+              </div>
+            </div>
+
+            <div class="monolith-line" style="margin:1rem 0;"></div>
+
+            <div class="ec-cart__summary-row ec-cart__summary-total">
+              <span>Total</span>
+              <span id="cart-total">{{ cart.total_price | money }}</span>
+            </div>
+
+            <button
+              type="submit"
+              name="checkout"
+              class="btn btn-primary ec-cart__checkout"
+              id="checkout-btn"
+            >
+              Finalizar Compra
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+
+            <p class="ec-cart__legal text-label-md">
+              {{ section.settings.legal_note | default: 'IMPUESTOS CALCULADOS AL FINALIZAR. ENVÍO ASEGURADO POR EL CONTAINER MONOLITH LOGISTICS.' }}
+            </p>
+          </div>
+        </div>
+
+      </div><!-- /.ec-cart__layout -->
+    {%- endform -%}
+
+  {%- else -%}
+    <!-- Empty state -->
+    <div class="ec-cart__empty page-width">
+      <p class="ec-cart__empty-title">El carrito está vacío.</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary">Explorar el Archivo</a>
+    </div>
+  {%- endif -%}
+
+</div>
+
+{% stylesheet %}
+/* ========================================
+   CART
+   ======================================== */
+.ec-cart {
+  background: var(--surface);
+  min-height: 80svh;
+  padding-bottom: 6rem;
+}
+
+.ec-cart__header {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.ec-cart__title {
+  font-family: var(--font-headline);
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.85;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.ec-cart__subtitle {
+  color: var(--outline);
+}
+
+/* Layout */
+.ec-cart__form { }
+
+.ec-cart__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .ec-cart__layout {
+    grid-template-columns: 8fr 4fr;
+    gap: 4rem;
+  }
+}
+
+/* Product List */
+.ec-cart__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.ec-cart__item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 480px) {
+  .ec-cart__item { flex-direction: row; }
+}
+
+.ec-cart__item-img-wrap {
+  width: 100%;
+  max-width: 16rem;
+  aspect-ratio: 1/1;
+  background: var(--surface-container-highest);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ec-cart__item-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  filter: grayscale(1);
+  transition: filter 0.5s ease;
+}
+
+.ec-cart__item-img-wrap:hover .ec-cart__item-img {
+  filter: grayscale(0);
+}
+
+.ec-cart__item-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.ec-cart__item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.ec-cart__item-name {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.ec-cart__item-meta {
+  color: var(--outline);
+  margin-top: 0.25rem;
+}
+
+.ec-cart__remove {
+  color: var(--outline);
+  transition: color 0.1s ease;
+  line-height: 1;
+}
+
+.ec-cart__remove:hover { color: var(--primary); }
+
+.ec-cart__item-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.ec-cart__item-price {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+/* Summary */
+.ec-cart__summary { }
+
+.ec-cart__summary-inner {
+  background: var(--surface-container);
+  padding: 2.5rem 2.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: 6rem;
+}
+
+.ec-cart__summary-title {
+  margin-bottom: 0.5rem;
+}
+
+.ec-cart__summary-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ec-cart__summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.75rem;
+  font-family: var(--font-label);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.ec-cart__summary-total {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.ec-cart__checkout {
+  width: 100%;
+  padding: 1.5rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+}
+
+.ec-cart__legal {
+  color: var(--outline);
+  font-size: 0.5rem;
+  letter-spacing: 0.25em;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Empty */
+.ec-cart__empty {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.ec-cart__empty-title {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--outline);
+}
+{% endstylesheet %}
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.js-ajax-cart-btn').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      btn.style.opacity = '0.5';
+      btn.style.pointerEvents = 'none';
+
+      const line = btn.getAttribute('data-line');
+      const qty = btn.getAttribute('data-qty');
+
+      try {
+        const res = await fetch('/cart/change.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ line: parseInt(line), quantity: parseInt(qty) })
+        });
+        
+        if (!res.ok) throw new Error('Network response error');
+        const cart = await res.json();
+        
+        if (cart.items.length === 0 || parseInt(qty) === 0) {
+          window.location.reload();
+          return;
+        }
+
+        // Formatter para formato dinero en Colombia
+        const formatter = new Intl.NumberFormat('es-CO', {
+          style: 'currency',
+          currency: 'COP',
+          minimumFractionDigits: 0
+        });
+
+        const newTotalStr = formatter.format(cart.total_price / 100);
+        document.getElementById('cart-total').innerText = newTotalStr;
+        document.getElementById('cart-subtotal').innerText = newTotalStr;
+
+        const item = cart.items[line - 1]; // Shopify lines are 1-indexed for the API query, 0-indexed in the JSON response
+        if (item) {
+          const priceStr = formatter.format(item.line_price / 100);
+          document.getElementById(`price-val-${line}`).innerText = priceStr;
+          
+          const qtyText = item.quantity.toString().padStart(2, '0');
+          document.getElementById(`qty-val-${line}`).innerText = qtyText;
+
+          // Update attributes for the next click
+          const qtyBlock = btn.closest('.qty-ctrl');
+          if (qtyBlock) {
+             const minusBtn = qtyBlock.querySelector('[aria-label="Reducir cantidad"]');
+             if(minusBtn) minusBtn.setAttribute('data-qty', item.quantity - 1);
+             
+             const plusBtn = qtyBlock.querySelector('[aria-label="Aumentar cantidad"]');
+             if(plusBtn) plusBtn.setAttribute('data-qty', item.quantity + 1);
+          }
+        }
+      } catch (err) {
+        console.error('AJAX Cart Error', err);
+        window.location.reload(); // Fallback
+      } finally {
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = 'auto';
+      }
+    });
+  });
+});
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "tag": "div",
+  "class": "ec-cart-wrapper",
+  "settings": [
+    {
+      "type": "text",
+      "id": "shipping_note",
+      "label": "Nota de envío",
+      "default": "Calculado al pagar"
+    },
+    {
+      "type": "textarea",
+      "id": "legal_note",
+      "label": "Nota legal",
+      "default": "IMPUESTOS CALCULADOS AL FINALIZAR. ENVÍO ASEGURADO POR EL CONTAINER MONOLITH LOGISTICS."
+    }
+  ],
+  "enabled_on": {
+    "templates": ["cart"]
+  }
+}
+{% endschema %}

@@ -1,0 +1,203 @@
+{%- doc -%}
+  Renders a product card with image, title, subtitle, and price.
+
+  @param {object} product - The product object to render
+  @param {string} [image_ratio] - Aspect ratio for image: "portrait" (3/4) or "square" (1/1). Default: "portrait"
+  @param {boolean} [show_secondary_image] - Show hover state with second image. Default: true
+  @param {boolean} [show_badge] - Show sale/new badge. Default: true
+  @param {string} [lazy] - Image loading: "lazy" or "eager". Default: "lazy"
+{%- enddoc -%}
+
+{%- liquid
+  assign image_ratio = image_ratio | default: 'portrait'
+  assign show_secondary_image = show_secondary_image | default: true
+  assign show_badge = show_badge | default: true
+  assign lazy = lazy | default: 'lazy'
+  assign first_variant = product.selected_or_first_available_variant
+  assign on_sale = false
+  if first_variant.compare_at_price > first_variant.price
+    assign on_sale = true
+  endif
+-%}
+
+<article class="product-card" data-product-id="{{ product.id }}">
+  <a href="{{ product.url }}" class="product-card__link" aria-label="{{ product.title | escape }}">
+
+    <!-- Product Media -->
+    <div class="product-card__media product-card__media--{{ image_ratio }}">
+      {%- if product.featured_media -%}
+        <img
+          src="{{ product.featured_media | image_url: width: 600 }}"
+          srcset="
+            {{ product.featured_media | image_url: width: 400 }} 400w,
+            {{ product.featured_media | image_url: width: 600 }} 600w,
+            {{ product.featured_media | image_url: width: 800 }} 800w
+          "
+          sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
+          alt="{{ product.featured_media.alt | escape | default: product.title | escape }}"
+          width="{{ product.featured_media.width }}"
+          height="{{ product.featured_media.height }}"
+          loading="{{ lazy }}"
+          class="product-card__img product-card__img--primary"
+        >
+        {%- if show_secondary_image and product.media.size > 1 -%}
+          <img
+            src="{{ product.media[1] | image_url: width: 600 }}"
+            alt="{{ product.media[1].alt | escape | default: product.title | escape }}"
+            width="{{ product.media[1].width }}"
+            height="{{ product.media[1].height }}"
+            loading="lazy"
+            class="product-card__img product-card__img--secondary"
+            aria-hidden="true"
+          >
+        {%- endif -%}
+      {%- else -%}
+        <div class="product-card__placeholder" aria-hidden="true">
+          {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder-svg' }}
+        </div>
+      {%- endif -%}
+
+      <!-- Badge -->
+      {%- if show_badge -%}
+        {%- if on_sale -%}
+          <span class="product-card__badge product-card__badge--sale">
+            {{ 'products.badge.sale' | t }}
+          </span>
+        {%- elsif product.available == false -%}
+          <span class="product-card__badge product-card__badge--sold-out">
+            {{ 'products.badge.sold_out' | t }}
+          </span>
+        {%- endif -%}
+      {%- endif -%}
+
+      <!-- Quick add overlay -->
+      <div class="product-card__quick-add" aria-hidden="true">
+        <button
+          type="button"
+          class="btn btn-primary product-card__quick-add-btn"
+          data-product-url="{{ product.url }}"
+          tabindex="-1"
+        >
+          {{ 'products.quick_add' | t }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Product Info -->
+    <div class="product-card__info">
+      <p class="product-card__vendor">{{ product.vendor }}</p>
+      <h3 class="product-card__title">{{ product.title }}</h3>
+      {%- if product.metafields.custom.subtitle != blank -%}
+        <p class="product-card__subtitle">{{ product.metafields.custom.subtitle }}</p>
+      {%- endif -%}
+      <div class="product-card__price-wrapper">
+        <span class="product-card__price">
+          {{ first_variant.price | money }}
+        </span>
+        {%- if on_sale -%}
+          <s class="product-card__price-compare">
+            {{ first_variant.compare_at_price | money }}
+          </s>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </a>
+</article>
+
+{% stylesheet %}
+/* ============================================
+   PRODUCT CARD — Extended Styles
+   ============================================ */
+.product-card__link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Aspect ratios */
+.product-card__media--portrait { aspect-ratio: 3 / 4; }
+.product-card__media--square   { aspect-ratio: 1 / 1; }
+
+/* Image hover swap */
+.product-card__img--secondary {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.product-card:hover .product-card__img--primary { opacity: 0; }
+.product-card:hover .product-card__img--secondary { opacity: 1; }
+
+/* Placeholder */
+.product-card__placeholder {
+  width: 100%;
+  height: 100%;
+  background: var(--color-surface-container-high);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.product-card__placeholder-svg {
+  width: 40%;
+  height: 40%;
+  opacity: 0.15;
+  fill: var(--color-on-surface-variant);
+}
+
+/* Badge variants */
+.product-card__badge--sale {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+.product-card__badge--sold-out {
+  background: var(--color-surface-container-highest);
+  color: var(--color-on-surface-variant);
+}
+
+/* Vendor */
+.product-card__vendor {
+  font-size: var(--text-label-sm);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--color-on-surface-variant);
+  margin-bottom: var(--space-1);
+  opacity: 0.6;
+}
+
+/* Price wrapper */
+.product-card__price-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* Quick add overlay */
+.product-card__quick-add {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: var(--space-4);
+  background: linear-gradient(to top, rgba(16,20,26,0.85), transparent);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  display: flex;
+  justify-content: center;
+}
+.product-card:hover .product-card__quick-add {
+  transform: translateY(0);
+}
+.product-card__quick-add-btn {
+  pointer-events: auto;
+  font-size: var(--text-label-sm);
+  padding: var(--space-2) var(--space-6);
+}
+
+@media (hover: none) {
+  .product-card__quick-add { display: none; }
+}
+{% endstylesheet %}

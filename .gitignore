@@ -1,0 +1,25 @@
+# Local agent workspace (contains store domain and theme ID)
+.agents/
+skills-lock.json
+
+# Shopify CLI and local auth
+.shopify/
+config.yml
+.env
+.env.*
+
+# Theme Check / local dev artifacts
+check_cmd3.txt
+help.txt
+theme_check*.json
+theme_check*.txt
+*.log
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Node dependencies
+node_modules/
